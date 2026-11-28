@@ -75,16 +75,23 @@ a.tool:hover .pic svg{transform:scale(1.04)}
 .go{margin-top:auto;padding-top:12px;display:inline-flex;align-items:center;gap:10px;font-weight:600}
 .go i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--page);font-style:normal;transition:transform .3s,background .3s}
 a.tool:hover .go i{transform:translateX(6px);background:var(--c1)}
-/* coming soon slots */
-.soon{border:2px dashed var(--stone);background:transparent;justify-content:center;align-items:center;text-align:center;padding:32px 24px;gap:12px;min-height:280px}
-.soon::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,color-mix(in srgb,var(--c) 14%,transparent) 50%,transparent 70%);background-size:250% 100%;animation:shimmer 4.5s ease-in-out infinite}
-@keyframes shimmer{0%{background-position:120% 0}100%{background-position:-120% 0}}
-.plus{position:relative;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);animation:bob 3.2s ease-in-out infinite}
-.plus svg{width:28px;height:28px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round}
-@keyframes bob{50%{transform:translateY(-7px) rotate(6deg)}}
-.soon h2{font-size:1.5rem;position:relative}.soon p{position:relative;color:var(--mute);font-size:.95rem;max-width:30ch}
-.soon .go{position:relative;margin:0;padding:0;color:var(--c)}
-a.soon:hover{border-color:var(--c)}
+/* coming soon card */
+.soon{border:2px dashed color-mix(in srgb,var(--c) 45%,var(--line))}
+a.soon:hover{border-style:solid;border-color:var(--c)}
+.pic--soon{aspect-ratio:5/4;background:linear-gradient(135deg,#D9EBEA 0%,#F3E6CC 55%,#F2DCE3 100%)}
+[data-theme=dark] .pic--soon{aspect-ratio:5/4;background:linear-gradient(135deg,#1F3234 0%,#3A3020 55%,#3A2630 100%)}
+.gc{transform-box:view-box;transform-origin:150px 160px}
+.g1{animation:fanL 5s ease-in-out infinite}.g2{animation:fanR 5s ease-in-out infinite}.g3{animation:lift 5s ease-in-out infinite}
+@keyframes fanL{0%,12%{transform:rotate(0)}38%,70%{transform:rotate(-17deg) translateX(-14px)}96%,100%{transform:rotate(0)}}
+@keyframes fanR{0%,12%{transform:rotate(0)}38%,70%{transform:rotate(17deg) translateX(14px)}96%,100%{transform:rotate(0)}}
+@keyframes lift{0%,12%{transform:none}38%,70%{transform:translateY(-8px)}96%,100%{transform:none}}
+a.soon:hover .g1{animation-duration:2.4s}a.soon:hover .g2{animation-duration:2.4s}a.soon:hover .g3{animation-duration:2.4s}
+.spark{transform-box:fill-box;transform-origin:center;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}40%,60%{opacity:1;transform:scale(1) rotate(45deg)}}
+.idea{color:var(--ink)!important;font-family:var(--serif);font-style:italic;font-size:1.2rem;line-height:1.35;min-height:3.3em}
+.caret{display:inline-block;width:2px;height:1.05em;background:var(--c);margin-left:2px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+a.soon:hover .go i{background:var(--c)}
 /* boardroom animation */
 .seat{transform-box:fill-box;transform-origin:center;animation:pop .55s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
@@ -99,10 +106,10 @@ a.tool:hover .spin{transform:scale(1.15)}
 footer{border-top:1px solid var(--line);padding:26px 0 36px;font-size:.9rem;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{text-decoration-color:var(--brass);text-underline-offset:4px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tool.feat{grid-column:1/-1}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tool.feat{grid-column:1/-1}.pic--soon{aspect-ratio:16/9}}
 @media(max-width:760px){.bar__in{gap:4px 12px;padding:10px 16px 4px}.secnav{order:3;width:100%;margin-left:-11px}.theme{margin-left:auto}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.soon{min-height:220px}.blob{opacity:.28}}
-@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}.radarline{stroke-dashoffset:0}.radarfill,.bubble.b1{opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}.radarline{stroke-dashoffset:0}.radarfill,.bubble.b1,.spark{opacity:1}}
 </style>
 </head>
 <body>
@@ -151,10 +158,26 @@ footer a{text-decoration-color:var(--brass);text-underline-offset:4px}
    </a>
 
    <a class="tool soon rise" href="index.html#contact" style="--c:var(--c3)">
-    <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
-    <h2>More tools on the way</h2>
-    <p>New checks and guides will appear here as the ToolKit grows. Got a governance question you'd like a tool for?</p>
-    <span class="go">Suggest a tool &rarr;</span>
+    <div class="pic pic--soon" aria-hidden="true">
+     <svg viewBox="0 0 300 170">
+      <g class="fan">
+       <g class="gc g1"><rect x="105" y="38" width="90" height="110" rx="12" fill="var(--panel)" stroke="var(--c7)" stroke-width="2" stroke-dasharray="6 5"/><rect x="120" y="58" width="40" height="7" rx="3.5" fill="var(--c7)" opacity=".5"/><rect x="120" y="72" width="60" height="5" rx="2.5" fill="var(--stone)"/><rect x="120" y="82" width="48" height="5" rx="2.5" fill="var(--stone)"/></g>
+       <g class="gc g2"><rect x="105" y="38" width="90" height="110" rx="12" fill="var(--panel)" stroke="var(--c5)" stroke-width="2" stroke-dasharray="6 5"/><rect x="120" y="58" width="40" height="7" rx="3.5" fill="var(--c5)" opacity=".5"/><rect x="120" y="72" width="60" height="5" rx="2.5" fill="var(--stone)"/><rect x="120" y="82" width="48" height="5" rx="2.5" fill="var(--stone)"/></g>
+       <g class="gc g3"><rect x="105" y="38" width="90" height="110" rx="12" fill="var(--panel)" stroke="var(--c3)" stroke-width="2"/><circle cx="150" cy="93" r="20" fill="var(--c3)" opacity=".16"/><path d="M150 83v20M140 93h20" stroke="var(--c3)" stroke-width="3" stroke-linecap="round"/></g>
+      </g>
+      <g class="spark" style="animation-delay:0s"><path d="M62 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="var(--c5)"/></g>
+      <g class="spark" style="animation-delay:1.2s"><path d="M238 52l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z" fill="var(--c7)"/></g>
+      <g class="spark" style="animation-delay:2.1s"><path d="M226 128l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="var(--c2)"/></g>
+      <g class="spark" style="animation-delay:.6s"><circle cx="74" cy="130" r="3.5" fill="var(--c3)"/></g>
+     </svg>
+    </div>
+    <div class="body">
+     <span class="kind" style="background:var(--c3)">Coming next</span>
+     <h2>More tools on the way</h2>
+     <p class="idea">Ideas like: <span class="type" id="type"></span><span class="caret"></span></p>
+     <p>Got a governance question you'd like a tool for?</p>
+     <span class="go"><i>&rarr;</i>Suggest a tool</span>
+    </div>
    </a>
 
   </div>
@@ -197,6 +220,15 @@ s+=`</g>`;
 [[1,"b1",C[0],"?"],[3,"b2",C[3],"!"],[6,"b3",C[6],"✓"]].forEach(([i,c,col,t])=>{const[x,y]=seats[i];const bx=x+(x>cx?6:-34),by=y-36;
  s+=`<g class="bubble ${c}"><rect x="${bx}" y="${by}" width="28" height="20" rx="8" fill="#fff"/><path d="M${bx+(x>cx?6:22)} ${by+19}l${x>cx?-4:4} 7 6-7z" fill="#fff"/><text x="${bx+14}" y="${by+15}" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-weight="600" font-size="13" fill="${col}">${t}</text></g>`});
 $("boardroom").innerHTML=s;
+
+/* typewriter of example tool ideas */
+{const IDEAS=["Is our board ready to oversee AI?","Would our ESG data survive assurance?","Does our risk appetite actually bite?","Is our audit committee asking the right questions?","How strong is our succession plan?"];
+ const el=$("type"),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(still)el.textContent=IDEAS[0];else{let i=0,n=0,del=false;
+  const tick=()=>{const w=IDEAS[i];
+   if(!del){el.textContent=w.slice(0,++n);if(n===w.length){del=true;return setTimeout(tick,2200)}return setTimeout(tick,45+Math.random()*40)}
+   el.textContent=w.slice(0,--n);if(n===0){del=false;i=(i+1)%IDEAS.length;return setTimeout(tick,350)}setTimeout(tick,22)};
+  setTimeout(tick,1200)}}
 }
 </script>
 </body>
