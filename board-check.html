@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board Effectiveness Check</title>
+<meta name="description" content="A free, interactive board effectiveness checklist by Deepa Rao. 24 questions across 8 themes, with model practice and a PDF take-away.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, editorial, quietly authoritative; a governance professional's working tool
+   IDEA: a board evaluation questionnaire, the kind a company secretary circulates, made humane
+   PICTURE: the tool itself; results drawn as a compass-like radar across eight themes
+   COLOUR and TYPE: warm paper white, ink, stone planes, camel gold accent; Cormorant Garamond + DM Sans
+   LAYOUT: one calm column, theme by theme; results as finding, picture, then what to do */
+:root{color-scheme:light dark;
+ --bg:light-dark(#faf8f4,#1a1917);--paper:light-dark(#ffffff,#23211e);--ink:light-dark(#23211e,#efe9e1);
+ --mute:light-dark(#6b645b,#a9a196);--line:light-dark(#e4ddd2,#3a3631);--stone:light-dark(#f0ebe3,#2b2925);
+ --gold:light-dark(#9c6f45,#d4a97e);--goldsoft:light-dark(#f3e7da,#3a2f25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+a{color:var(--gold)}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(5vw,16px)}
+header.top{border-bottom:1px solid var(--line)}
+.strip{background:var(--stone);font-size:14px;color:var(--mute);padding:9px 0;text-align:center}.strip strong{font-weight:500;color:var(--ink)}
+.field{display:grid;gap:6px;max-width:560px;margin:0 0 22px}.field label{font-size:14.5px;color:var(--mute)}
+.field input{font:300 16px/1.4 "DM Sans",sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 14px;min-height:46px}
+.field input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:16px;flex-wrap:wrap}
+.mark{font:500 20px/1 "Cormorant Garamond",serif;letter-spacing:.06em;color:var(--ink);text-decoration:none}
+.mark i{color:var(--gold);letter-spacing:0;font-weight:500}
+.top small{color:var(--mute);font-size:14px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(28px,4vw,36px)}h3{font-size:22px}
+h1 em,h2 em{color:var(--gold);font-style:italic}
+.lede{font-size:18px;max-width:62ch;color:var(--mute);margin:14px 0 0}
+section.view{padding:clamp(28px,5vw,56px) 0}
+[hidden]{display:none!important}
+.lenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:28px 0 18px}
+.lens{all:unset;box-sizing:border-box;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;min-height:112px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,background .2s}
+.lens b{font:500 21px/1.15 "Cormorant Garamond",serif}
+.lens span{font-size:14px;color:var(--mute)}
+.lens:hover{border-color:var(--gold)}
+.lens[aria-pressed=true]{border-color:var(--gold);background:var(--goldsoft)}
+.lens:focus-visible,.btn:focus-visible,.sc:focus-visible,.chip:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--mute);font-size:14.5px;margin:6px 0 24px}
+.meta span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:middle}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;min-height:46px;padding:11px 22px;border-radius:999px;font:400 15.5px/1.3 "DM Sans",sans-serif;border:1px solid var(--ink);text-align:center}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--gold)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.note{font-size:14px;color:var(--mute)}
+.privacy{margin-top:26px;padding:14px 18px;border-radius:12px;background:var(--stone);font-size:14.5px;max-width:70ch}
+/* quiz */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.bar .wrap{display:grid;gap:10px}
+.bar-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;font-size:14.5px;color:var(--mute)}
+select{font:400 15px "DM Sans",sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px}
+.prog{height:4px;background:var(--stone);border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;flex:none;font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.chip.on{border-color:var(--ink);color:var(--ink)}
+.chip.done::after{content:" \2713";color:var(--gold)}
+.theme-head{margin:8px 0 22px}
+.theme-head .kick{font-size:14px;color:var(--gold);margin-bottom:6px}
+.theme-head p{color:var(--mute);max-width:64ch;margin:10px 0 0}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);margin-bottom:16px}
+.q .qn{font-size:13.5px;color:var(--mute)}
+.q .qt{font:500 clamp(20px,2.6vw,24px)/1.25 "Cormorant Garamond",serif;margin:4px 0 16px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.15fr);gap:6px}
+.sc{all:unset;box-sizing:border-box;cursor:pointer;min-height:58px;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 2px;text-align:center}
+.sc b{font:500 19px/1 "DM Sans",sans-serif}.sc span{font-size:12.5px;color:var(--mute);line-height:1.2}
+.sc:hover{border-color:var(--gold)}
+.sc[aria-checked=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.sc[aria-checked=true] span{color:var(--bg);opacity:.85}
+.hint{min-height:22px;font-size:14px;color:var(--mute);margin:10px 0 4px}
+details{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+summary{cursor:pointer;font-size:15px;color:var(--gold);list-style:none;min-height:30px;display:flex;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:18px;font-weight:500}
+details[open] summary::before{content:"\2212"}
+.good{background:var(--goldsoft);border-radius:10px;padding:12px 16px;margin:8px 0}
+.good p{margin:0 0 8px}.good p:last-child{margin:0;font-size:14.5px;color:var(--mute)}
+textarea{width:100%;min-height:76px;font:300 16px/1.5 "DM Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical;margin-top:6px}
+.fw{display:inline-block;margin-top:12px;font-size:14.5px}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px}
+/* results */
+.sample{display:inline-block;background:var(--goldsoft);color:var(--gold);font-size:13.5px;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.res-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+.fig{position:relative;min-height:340px;aspect-ratio:1/1;max-height:440px;background:var(--paper);border:1px solid var(--line);border-radius:18px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.big{font:500 clamp(54px,9vw,76px)/1 "Cormorant Garamond",serif}
+.big small{font-size:.38em;color:var(--mute)}
+.band-name{font:italic 500 26px/1.2 "Cormorant Garamond",serif;color:var(--gold);margin:4px 0 10px}
+.trow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:14.5px;padding:6px 0;border-bottom:1px solid var(--line)}
+.trow .tr{height:8px;background:var(--stone);border-radius:6px;overflow:hidden}.trow .tr i{display:block;height:100%;background:var(--gold);border-radius:6px}
+.trow b{font-weight:500;text-align:right;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:30px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.card h3{margin-bottom:10px}.card ul{margin:0;padding-left:18px}.card li{margin-bottom:10px}
+.card li strong{font-weight:500}
+.dl{margin-top:30px;background:var(--stone);border-radius:18px;padding:clamp(18px,3vw,28px)}
+.dl h3{margin-bottom:6px}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14.5px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+@media(max-width:720px){.res-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.scale{grid-template-columns:repeat(5,minmax(0,1fr))}.sc.ns{grid-column:1/-1;min-height:44px;flex-direction:row;gap:8px}.sc span{font-size:11.5px}.sc{min-height:54px}.trow{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.4em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="mark" href="https://deeparao.uk">DEEPA <i>Rao</i></a>
+ <small>Governance Non Negotiable · Ctrl + Alt + Govern</small>
+</div></header>
+
+<div class="strip"><div class="wrap"><strong>We don't retain any information.</strong> Your answers stay in your browser and are never sent to or stored by this website.</div></div>
+<main>
+<!-- INTRO -->
+<section class="view" id="v-intro"><div class="wrap">
+ <h1>How effective is <em>the board?</em></h1>
+ <p class="lede">A practical check across eight themes, from purpose and people to AI and sustainability oversight. Every question shows what good looks like, so you leave with model practice as well as a score.</p>
+ <div class="lenses" id="lenses" role="group" aria-label="Choose how you are taking part"></div>
+ <p class="note" id="lens-help">Choose the description that fits you best. The questions are reworded to suit, and you can switch at any time.</p>
+<div class="field"><label for="nm">Name for your PDF (optional): a person, board or organisation</label><input id="nm" class="nm" maxlength="80" autocomplete="off" placeholder="e.g. Riverside Academy Trust board"></div>
+ <div class="meta"><span>24 questions</span><span>8 themes</span><span>About 10 minutes</span><span>PDF take-away</span></div>
+ <div class="row">
+  <button class="btn primary" id="start" disabled>Start the check</button>
+  <button class="btn ghost" id="demo">Preview with sample answers</button>
+  <button class="btn ghost" id="dl-q-intro">Download questions only (PDF)</button>
+ </div>
+ <p class="privacy"><strong style="font-weight:500">Your answers stay with you.</strong> Everything runs in your own browser. Nothing you enter is sent to, stored or retained by the website owner, and it is cleared when you close or refresh the page. Download your PDF before you leave.</p>
+</div></section>
+
+<!-- QUIZ -->
+<section id="v-quiz" hidden>
+ <div class="bar"><div class="wrap">
+  <div class="bar-top">
+   <label>Answering as <select id="lens-select" aria-label="Answering as"></select></label>
+   <span id="count" aria-live="polite"></span>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+  <div class="chips" id="chips" role="tablist" aria-label="Themes"></div>
+ </div></div>
+ <div class="wrap view" id="quiz-body"></div>
+</section>
+
+<!-- RESULTS -->
+<section class="view" id="v-results" hidden><div class="wrap" id="res-body"></div></section>
+</main>
+
+<footer><div class="wrap">
+ <span>Board Effectiveness Check by Deepa Rao · <a href="https://deeparao.uk">deeparao.uk</a> · Ctrl + Alt + Govern</span>
+ <span>A self-reflection tool, not a formal board evaluation.</span>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const LENSES=[
+ {id:"board",v:"b",name:"I sit on a board",sub:"Director, trustee, governor or committee member",short:"Board member"},
+ {id:"leader",v:"l",name:"I'm stepping up",sub:"Executive, aspiring non-executive or future chair",short:"Upcoming leader"},
+ {id:"student",v:"o",name:"I'm studying governance",sub:"Student, researcher or educator",short:"Student"},
+ {id:"curious",v:"o",name:"I'm curious",sub:"Investor, employee or interested reader",short:"Curious reader"}];
+const LENS_INTRO={
+ board:"Answer for the board you sit on. Be honest rather than generous: the value is in the gaps.",
+ leader:"Answer for the board you report to, work alongside or hope to join. Where you can't see inside, use Not sure.",
+ student:"Pick one organisation, ideally a listed company, charity or your own university, and answer from its annual report and public governance documents.",
+ curious:"Pick an organisation you follow, work for or invest in. Answer from what you can see. Not sure is a valid finding."};
+const SCALE=[
+ ["Absent","Not in place"],["Emerging","Talked about, little in practice"],["Developing","In place but inconsistent"],
+ ["Established","Consistent and evidenced"],["Embedded","Habitual, and improved over time"]];
+const SCALE_O=["No evidence found","Mentioned, little substance","Some evidence, patchy","Clear and specific evidence","Exemplary, with examples and change over time"];
+const THEMES=[
+ {n:"Purpose and strategy",s:"Purpose",d:"Whether the board knows what the organisation is for, and spends its time steering rather than reviewing."},
+ {n:"Composition and succession",s:"People",d:"The right mix of skills, independence and perspective, with a plan for who comes next."},
+ {n:"Roles, culture and dynamics",s:"Dynamics",d:"How the board behaves: the chair's leadership, the line with management, and how culture is overseen."},
+ {n:"Information and decisions",s:"Information",d:"The quality of what reaches the board, and how decisions are reached and recorded."},
+ {n:"Risk, controls and assurance",s:"Risk",d:"Risk appetite that bites, an eye on emerging risk, and knowing where assurance is thin."},
+ {n:"AI and technology oversight",s:"AI",d:"Whether the board can see, own and challenge the AI already shaping its organisation.",fw:["Go deeper with the AIRS® framework for AI governance in corporate reporting","https://trustairs.uk"]},
+ {n:"Sustainability and stakeholders",s:"Sustainability",d:"Sustainability treated as strategy, data that can be trusted, and stakeholder voices that change decisions.",fw:["Go deeper with the TRUST™ framework for sustainability reporting governance","https://trustairs.uk"]},
+ {n:"Evaluation and accountability",s:"Evaluation",d:"Whether the board holds itself to the standard it holds management to."}];
+const Q=[
+[0,"Our board can state the organisation's purpose in a sentence, and uses it to test major decisions.","The board you work with or hope to join uses a clearly stated purpose to test major decisions.","The board you're looking at has a clearly stated purpose, and you can see it shaping major decisions.","Purpose is written down, short and specific. Papers for major decisions include a line on how the proposal serves it, and the minutes show at least one proposal declined or reshaped because it did not.","Strategic report, board paper templates, minutes."],
+[0,"We shape strategy with management, rather than approving a finished plan.","The board shapes strategy with management, rather than approving a plan that arrives finished.","There is evidence the board shaped the strategy, not just approved it.","A strategy session is held early enough in the cycle to change direction. Management brings options and trade-offs, not a single answer. Directors' challenges are logged and management reports back on how each was handled.","Board calendar, strategy day agenda, chair's statement."],
+[0,"We spend more of our meeting time looking forward than reviewing past performance.","Board meetings spend more time on what's ahead than on reviewing what has already happened.","Board agendas or reports suggest more time goes on the future than on reviewing the past.","The chair and company secretary track how agenda time is spent. Routine reports move to a consent agenda that is taken as read, freeing at least half the meeting for strategy, risk and people.","Agendas with timings, consent agenda, board evaluation."],
+[1,"Our skills matrix is tested against the strategy, and it has changed who we recruit.","The board knows which skills it lacks for the strategy ahead, and recruits to fill those gaps.","The board publishes a skills picture linked to its strategy, and recent appointments fit the gaps it names.","The matrix maps the skills needed for the next three to five years, not current job titles. Gaps are named honestly, including technology, AI and sustainability, and the most recent appointment closed one of them.","Nomination committee report, director biographies."],
+[1,"We have enough genuine independence and range of background that dissent is likely to be voiced.","The board has enough independence and range of background that someone will challenge a popular idea.","The board's mix of tenure, independence and background makes real challenge likely.","Independence is judged on behaviour as well as criteria such as tenure, links to management and financial ties. Diversity covers experience, sector and thinking style as well as demographics, with targets disclosed and progress reported.","Tenure table, independence statements, diversity disclosures."],
+[1,"We have a live succession plan for the chair, the CEO and key board roles, including emergency cover.","The board has a live succession plan for its top roles, including cover if someone leaves suddenly.","The organisation describes a credible succession plan for its chair, CEO and key board roles.","An emergency plan names who steps in if a key person leaves overnight. A longer-term plan names internal candidates with development actions, and the board reviews both at least once a year.","Nomination committee report, board calendar."],
+[2,"Our chair draws out every director's view and manages dominant voices, so challenge happens in the room.","The chair draws out every view and manages dominant voices, so challenge happens in the room, not after it.","There are signs the chair encourages open challenge, for example in evaluation findings or the chair's statement.","The chair invites quieter directors by name, holds back their own view on contested items until others have spoken, and talks to directors one to one before difficult meetings. Directors say they disagree openly and leave aligned.","Evaluation feedback, observation of meetings, chair's statement."],
+[2,"The line between the board's oversight and management's job is clear and respected.","It is clear what the board decides and what management decides, and both sides respect the line.","The organisation publishes what is reserved for the board and what is delegated to management.","A written schedule of matters reserved for the board, with delegated authorities beneath it. Directors ask \"how do you know?\" rather than \"here is how I would do it\", and the CEO can say when a question strays into operations.","Matters reserved for the board, committee terms of reference."],
+[2,"We monitor culture using more than what management chooses to tell us.","The board looks at culture through more than management's own reports.","The board explains how it monitors culture, beyond relying on management's view.","A culture picture combines speak-up and whistleblowing data, exit interviews, engagement results and site visits. Directors meet staff without senior managers present, and whistleblowing reports go straight to the board or a committee.","Culture and workforce sections, whistleblowing policy, site visit records."],
+[3,"Our board papers are concise, arrive on time, and make the question for the board explicit.","Papers going to the board are concise, arrive in good time and say clearly what the board is being asked to do.","The governance report describes how the board gets timely, decision-ready information.","Every paper opens with a one-page cover: the decision sought, the options, the key risks and management's recommendation. Packs arrive about a week ahead, and the chair sends back papers that bury the question.","Board pack, cover sheet template, evaluation comments on papers."],
+[3,"We test management's information against independent sources.","The board checks management's information against independent sources, not only management's word.","The board hears directly from independent sources such as internal audit, external auditors or staff.","Directors hear directly from internal audit, the external auditor and, from time to time, customers and frontline staff. Key metrics have a named owner and a stated basis of preparation, so trends can be trusted.","Committee reports, private sessions with auditors, KPI definitions."],
+[3,"Our minutes show how a decision was reached, including challenge and dissent.","Board records show how decisions were reached, including challenge and dissent, not just the outcome.","Published material shows how the board reached at least one hard decision, not only what it decided.","Minutes record the alternatives considered, the main challenges raised and any dissent. Actions carry owners and dates and come back until closed. The board could reconstruct its reasoning a year later.","Minutes, action log, section 172 or equivalent statements."],
+[4,"We have set a risk appetite that management actually uses when making decisions.","The board has set a risk appetite, and management uses it when bringing proposals forward.","The organisation sets out its risk appetite in specific terms, not general statements.","Appetite is specific and measurable for each principal risk, with tolerances that trigger escalation. Every major proposal states where it sits against appetite, and the board has refused at least one that sat outside it.","Principal risks section, risk appetite statement, board papers."],
+[4,"We regularly scan for emerging risks, not only review the existing risk register.","The board makes time for emerging risks, not only the ones already on the register.","The annual report discusses emerging risks and how the board looks for them.","At least once a year a dedicated session looks at emerging and fast-moving risks, using horizon scanning, scenario exercises and outside voices. The output changes the register, not just the minutes.","Emerging risk disclosures, board calendar, scenario exercises."],
+[4,"We know which risks are assured, by whom, and where the gaps in assurance are.","The board knows which risks have independent assurance and where the gaps are.","The organisation explains how it gets assurance over its principal risks and internal controls.","A combined assurance map shows, for each principal risk, what management, risk and compliance, internal audit and external providers each cover, with gaps named and owned. Boards applying the UK Corporate Governance Code 2024 use this to support their declaration on material internal controls.","Audit committee report, internal audit plan, controls statement."],
+[5,"We know where AI is used across the organisation, including in supplier tools and in reporting.","The board knows where AI is used in the organisation, including supplier tools and staff use of AI assistants.","The organisation discloses where and how it uses AI.","Management keeps an AI inventory classified by risk, covering in-house models, AI inside supplier tools and staff use of generative AI. The board sees it at least once a year and asks what is missing from it.","AI policy, technology committee papers, annual report technology section."],
+[5,"There is a named owner for AI risk, and we have agreed where human judgment must stay in the loop.","Someone senior is accountable for AI risk, and there is agreement on which decisions AI must not make alone.","The organisation names who is accountable for AI, and says where human judgment stays in charge.","An executive owns AI risk and a board committee oversees it. The board has agreed which decisions AI may inform but not make, and AI sits in the principal risk register where it is material.","Matters reserved, committee terms of reference, principal risks."],
+[5,"Our directors can challenge AI with confidence, and AI used in disclosures or key decisions is independently checked.","Directors are equipped to challenge AI, and AI used in reporting or key decisions is independently checked.","There is evidence of board AI education, and of assurance over AI used in reporting.","Directors get regular AI education and bring in outside expertise when needed. Where AI touches financial, sustainability or regulatory reporting, internal audit or an independent provider tests it, and the audit committee sees the results.","Director development records, internal audit plan, audit committee report."],
+[6,"Sustainability is part of strategy and capital decisions, not a separate report.","Sustainability is built into strategy and investment decisions, not left to a separate report.","Sustainability appears in the strategy and investment story, not only in a standalone report.","Climate and nature scenarios feed the strategy session. Major investment cases include transition risk and emissions, and executive pay links to a small number of credible sustainability measures.","Strategic report, transition plan, remuneration report."],
+[6,"The sustainability data we publish has the same controls, ownership and challenge as our financial data.","Sustainability data gets the same controls, ownership and challenge as financial data.","Published sustainability data is independently assured, with methods explained.","Each metric has an owner, a documented method and internal controls. Independent assurance covers the key metrics and the scope widens over time. The audit committee reviews sustainability disclosures with the same rigour as the accounts.","Assurance statement, basis of preparation, audit committee report."],
+[6,"We hear stakeholder voices directly and can show where they changed a board decision.","The board hears from stakeholders directly, and can point to a decision they changed.","The organisation gives an example of stakeholder views changing a board decision.","There is a clear route for workforce voice, such as a designated director or an advisory panel, alongside structured engagement with investors, customers and communities. The board discloses at least one decision changed as a result.","Stakeholder engagement section, workforce engagement statement."],
+[7,"We run a meaningful board evaluation every year and act on what it finds.","The board evaluates itself every year, and acts on what it finds.","The annual report shares real evaluation findings and the actions taken on them.","An annual review covers the board, its committees, the chair and each director, with periodic external facilitation (at least every three years for FTSE 350 companies under the UK Code). Findings become a dated action plan, and progress is reported the following year.","Evaluation section of the governance report, action plan."],
+[7,"Every director has a development plan, and induction gets new directors contributing quickly.","Directors keep developing, and new directors are properly inducted before they're expected to contribute.","The organisation describes director induction and ongoing development, including on new topics like AI.","Induction includes site visits and meetings with key people beyond the executive team. The chair reviews each director's contribution every year, and there is time and budget for development, including on AI and sustainability.","Induction programme, director development disclosures."],
+[7,"We are candid in public about our governance weaknesses, not only our strengths.","The board is candid about its governance weaknesses, not only its strengths.","The governance report admits weaknesses and explains what is being done, rather than only listing strengths.","The governance report explains departures from the code in plain language, shares honest evaluation findings and says what changed as a result. Silence on difficult issues is treated as a governance risk in its own right.","Governance report, chair's statement, comply or explain disclosures."]
+].map((a,i)=>({id:i,t:a[0],b:a[1],l:a[2],o:a[3],g:a[4],w:a[5]}));
+const SAMPLE=[4,3,3,3,2,3,4,4,2,3,3,2,3,2,2,1,2,1,3,2,3,3,2,3];
+const BANDS=[
+ [2,"Foundations","Core governance practices are not yet consistently in place. Start with the basics: clear roles, decision-ready papers and an honest evaluation."],
+ [3,"Developing","Good practices exist but depend on individuals. The work now is making them consistent, evidenced and independent of who is in the room."],
+ [4,"Established","Good practice is in place and mostly evidenced. The next gains come from sharper challenge, foresight and emerging areas such as AI oversight."],
+ [9,"Leading","Governance is habitual and self-improving. Keep testing it: high scores can hide comfortable blind spots."]];
+const NEXT={
+ board:["Take your two lowest themes to the chair and propose them as the focus of your next board evaluation.","Pick one model practice from each low theme that you could adopt within twelve months, and give it an owner.","Repeat the check in a year and compare."],
+ leader:["Turn your lowest themes into questions to ask before you accept a board role or present to a board.","Use the model practices to shape how you write your next board paper.","Ask a director you trust how they would score the same board."],
+ student:["Test your answers against a second organisation in the same sector and compare.","Where you answered Not sure, note what the annual report leaves out. Disclosure gaps are findings.","Use the model practices as a benchmark in essays or case discussions."],
+ curious:["Look at the governance section of the annual report and the chair's statement: that is where most of this shows up.","Where you answered Not sure, ask why the organisation doesn't say more.","Use your lowest themes as questions at an AGM, with an investor relations team or in a staff forum."]};
+
+const S={name:"",lens:null,ans:{},notes:{},step:0,sample:false};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const L=()=>LENSES.find(x=>x.id===S.lens)||LENSES[0];
+const qText=q=>q[L().v];
+const obs=()=>L().v==="o";
+const scaleHint=v=>v===0?"Not sure. This won't count towards your score.":(obs()?SCALE_O[v-1]:SCALE[v-1][1]);
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),2800)}
+function show(v){for(const id of ["v-intro","v-quiz","v-results"])$(id).hidden=id!==v;window.scrollTo(0,0)}
+
+/* intro */
+$("lenses").innerHTML=LENSES.map(l=>`<button class="lens" data-l="${l.id}" aria-pressed="false"><b>${l.name}</b><span>${l.sub}</span></button>`).join("");
+$("lens-select").innerHTML=LENSES.map(l=>`<option value="${l.id}">${l.short}</option>`).join("");
+function setLens(id){S.lens=id;for(const b of document.querySelectorAll(".lens"))b.setAttribute("aria-pressed",b.dataset.l===id);
+ $("lens-select").value=id;$("lens-help").textContent=LENS_INTRO[id];$("start").disabled=false}
+$("lenses").addEventListener("click",e=>{const b=e.target.closest(".lens");if(b)setLens(b.dataset.l)});
+$("start").addEventListener("click",()=>{S.sample=false;S.step=0;renderQuiz();show("v-quiz")});
+$("demo").addEventListener("click",()=>{if(!S.lens)setLens("board");S.sample=true;S.ans={};S.notes={};SAMPLE.forEach((v,i)=>S.ans[i]=v);
+ S.notes[15]="Sample note: no one could say which supplier tools use AI.";renderResults();show("v-results")});
+$("lens-select").addEventListener("change",e=>{setLens(e.target.value);renderQuiz(true)});
+
+/* quiz */
+function renderQuiz(keep){
+ const n=Object.keys(S.ans).length;
+ $("count").textContent=`${n} of 24 answered`;$("prog").style.width=(n/24*100)+"%";
+ $("chips").innerHTML=THEMES.map((t,i)=>{const done=Q.filter(q=>q.t===i).every(q=>q.id in S.ans);
+  return `<button class="chip${i===S.step?" on":""}${done?" done":""}" data-s="${i}" role="tab" aria-selected="${i===S.step}">${t.s}</button>`}).join("");
+ const t=THEMES[S.step],qs=Q.filter(q=>q.t===S.step);
+ $("quiz-body").innerHTML=`<div class="theme-head"><div class="kick">Theme ${S.step+1} of 8</div><h2>${t.n}</h2><p>${t.d}</p>
+  ${S.step===0?`<p class="note" style="margin-top:12px">${esc(LENS_INTRO[S.lens])}</p>`:""}</div>`+
+  qs.map(q=>{const v=S.ans[q.id];return `<article class="q" data-q="${q.id}">
+  <div class="qn">Question ${q.id+1}</div><div class="qt" id="qt${q.id}">${esc(qText(q))}</div>
+  <div class="scale" role="radiogroup" aria-labelledby="qt${q.id}">
+   ${SCALE.map((s,i)=>`<button class="sc" role="radio" aria-checked="${v===i+1}" data-v="${i+1}"><b>${i+1}</b><span>${s[0]}</span></button>`).join("")}
+   <button class="sc ns" role="radio" aria-checked="${v===0}" data-v="0"><b style="font-size:15px">?</b><span>Not sure</span></button>
+  </div>
+  <div class="hint">${v===undefined?"":esc(scaleHint(v))}</div>
+  <details><summary>What good looks like</summary><div class="good"><p>${esc(q.g)}</p><p>Where to look: ${esc(q.w)}</p></div></details>
+  <details${S.notes[q.id]?" open":""}><summary>Add a note for your PDF</summary><textarea data-n="${q.id}" aria-label="Note for question ${q.id+1}" placeholder="Evidence, examples or actions">${esc(S.notes[q.id]||"")}</textarea></details>
+ </article>`}).join("")+
+  (t.fw?`<a class="fw" href="${t.fw[1]}" target="_blank" rel="noopener">${t.fw[0]} &rarr;</a>`:"")+
+  `<div class="nav"><button class="btn ghost" id="prev">${S.step?"Back":"Change who I am"}</button>
+   <button class="btn primary" id="next">${S.step<7?"Next theme":"See my results"}</button></div>`;
+ if(!keep)window.scrollTo(0,0);
+}
+$("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){S.step=+c.dataset.s;renderQuiz()}});
+$("quiz-body").addEventListener("click",e=>{
+ const b=e.target.closest(".sc");
+ if(b){const art=b.closest(".q"),id=+art.dataset.q,v=+b.dataset.v;S.ans[id]=v;
+  for(const x of art.querySelectorAll(".sc"))x.setAttribute("aria-checked",x===b);
+  art.querySelector(".hint").textContent=scaleHint(v);
+  const n=Object.keys(S.ans).length;$("count").textContent=`${n} of 24 answered`;$("prog").style.width=(n/24*100)+"%";
+  const done=Q.filter(q=>q.t===S.step).every(q=>q.id in S.ans);document.querySelector(`.chip[data-s="${S.step}"]`).classList.toggle("done",done);return}
+ if(e.target.id==="prev"){if(S.step)S.step--,renderQuiz();else show("v-intro");return}
+ if(e.target.id==="next"){
+  if(S.step<7){S.step++;renderQuiz();return}
+  const miss=Q.filter(q=>!(q.id in S.ans));
+  if(miss.length){S.step=miss[0].t;renderQuiz();toast(`${miss.length} question${miss.length>1?"s":""} still open. Answer or choose Not sure.`);return}
+  renderResults();show("v-results")}
+});
+$("quiz-body").addEventListener("input",e=>{if(e.target.dataset.n!==undefined)S.notes[+e.target.dataset.n]=e.target.value});
+
+/* scoring */
+function calc(){
+ const th=THEMES.map((t,i)=>{const vs=Q.filter(q=>q.t===i).map(q=>S.ans[q.id]).filter(v=>v>0);
+  return {i,n:t.n,s:t.s,avg:vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:null}});
+ const all=Q.map(q=>S.ans[q.id]).filter(v=>v>0);
+ const avg=all.length?all.reduce((a,b)=>a+b,0)/all.length:null;
+ const band=avg===null?null:BANDS.find(b=>avg<b[0]);
+ const unsure=Q.filter(q=>S.ans[q.id]===0).length;
+ const ranked=th.filter(t=>t.avg!==null).sort((a,b)=>b.avg-a.avg);
+ const strengths=ranked.slice(0,2),prios=ranked.slice(-2).reverse().filter(t=>!strengths.includes(t)||ranked.length<3);
+ const weakest=t=>Q.filter(q=>q.t===t.i&&S.ans[q.id]>0).sort((a,b)=>S.ans[a.id]-S.ans[b.id])[0];
+ return {th,avg,band,unsure,strengths,prios:ranked.length>2?ranked.slice(-2).reverse():prios,weakest,answered:all.length}
+}
+const f1=x=>x===null?"n/a":x.toFixed(1);
+const subj=()=>({board:"Your board",leader:"The board you're assessing",student:"The board you studied",curious:"The board you looked at"})[S.lens];
+
+/* results */
+function renderResults(){
+ const r=calc();
+ const head=r.avg===null?`<h1>Not enough evidence <em>to score</em></h1><p class="lede">Every answer was Not sure. That is itself a finding: little of this board's practice is visible. Try the model practices as a list of questions to ask.</p>`:
+  `<h1>${subj()} reads as <em>${r.band[1]}</em></h1><p class="lede">${r.band[2]}</p>`;
+ $("res-body").innerHTML=(S.sample?`<span class="sample">Sample answers, for preview only</span>`:"")+head+
+ `<div class="res-grid"><div class="fig" id="radar" role="img" aria-label="Radar chart of theme scores"><svg id="rsvg"></svg></div>
+  <div>${r.avg===null?"":`<div class="big">${f1(r.avg)}<small> out of 5</small></div><div class="band-name">${r.band[1]}</div>`}
+  <p class="note" style="margin:0 0 12px">${r.answered} scored answers${r.unsure?`, ${r.unsure} marked Not sure`:""}. Answering as: ${L().short}.</p>
+  ${r.th.map(t=>`<div class="trow"><span>${t.n}</span><div class="tr"><i style="width:${t.avg===null?0:t.avg/5*100}%"></i></div><b>${f1(t.avg)}</b></div>`).join("")}</div></div>
+ <div class="cols">
+  <div class="card"><h3>Where it is strongest</h3><ul>${r.strengths.map(t=>`<li><strong>${t.n}</strong> (${f1(t.avg)}). Protect what works here and make sure it doesn't depend on one person.</li>`).join("")||"<li>Score more questions to see strengths.</li>"}</ul></div>
+  <div class="card"><h3>Where to focus first</h3><ul>${r.prios.map(t=>{const q=r.weakest(t);return `<li><strong>${t.n}</strong> (${f1(t.avg)}). ${q?esc(q.g):""}</li>`}).join("")||"<li>Score more questions to see priorities.</li>"}</ul></div>
+  <div class="card"><h3>What to do next</h3><ul>${NEXT[S.lens].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+   ${r.unsure>2?`<p class="note">You marked ${r.unsure} questions Not sure. ${obs()?"Missing public evidence is worth noting in its own right.":"If a director can't tell, the board probably can't evidence it either."}</p>`:""}</div>
+ </div>
+ <div class="dl"><h3>Take it with you</h3><p class="note" style="margin:0 0 14px">Your full assessment includes your scores, your notes and the model practice for every question. Or take the blank questions to use with your own board or class.</p>
+  <div class="field" style="margin-bottom:16px"><label for="nm2">Name to show on your PDF (optional)</label><input id="nm2" class="nm" maxlength="80" autocomplete="off" value="${esc(S.name)}" placeholder="Person, board or organisation"></div>
+  <div class="row"><button class="btn primary" id="dl-a">Download my assessment (PDF)</button><button class="btn ghost" id="dl-q">Download questions only (PDF)</button>
+  <button class="btn ghost" id="edit">Edit my answers</button><button class="btn ghost" id="again">Start again</button></div>
+  <p class="note" style="margin:14px 0 0">Nothing is stored or retained by the website owner. Once you close this page, your answers are gone.</p></div>`;
+ drawRadar(r);
+}
+function drawRadar(r){
+ const s=$("rsvg");if(!s)return;
+ const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const cx=W/2,cy=H/2,R=Math.min(W,H)/2-(W<380?40:56),n=8;
+  const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(a)*R*v/5,cy+Math.sin(a)*R*v/5]};
+  let g="";for(let k=1;k<=5;k++)g+=`<polygon points="${[...Array(n)].map((_,i)=>pt(i,k).join(",")).join(" ")}" fill="none" stroke="var(--line)" stroke-width="1"/>`;
+  for(let i=0;i<n;i++){const[x,y]=pt(i,5);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/>`;
+   let[lx,ly]=pt(i,5.9),anc=Math.abs(lx-cx)<4?"middle":lx<cx?"end":"start";
+   if(i===2||i===6){[lx,ly]=pt(i,5);anc=i===2?"end":"start";ly-=14}
+   g+=`<text x="${lx}" y="${ly+4}" text-anchor="${anc}" font-size="${W<380?10.5:13}" fill="var(--mute)" font-family="DM Sans,sans-serif">${r.th[i].s}</text>`}
+  const poly=r.th.map((t,i)=>pt(i,t.avg||0).join(",")).join(" ");
+  g+=`<polygon points="${poly}" fill="var(--gold)" fill-opacity=".2" stroke="var(--gold)" stroke-width="2" stroke-linejoin="round"/>`;
+  r.th.forEach((t,i)=>{if(t.avg){const[x,y]=pt(i,t.avg);g+=`<circle cx="${x}" cy="${y}" r="4" fill="var(--gold)"/>`}});
+  s.innerHTML=g};
+ if(drawRadar.ro)drawRadar.ro.disconnect();drawRadar.ro=new ResizeObserver(draw);drawRadar.ro.observe(s);draw();
+}
+$("res-body").addEventListener("click",e=>{
+ if(e.target.id==="dl-a")pdfAssessment();
+ if(e.target.id==="dl-q")pdfQuestions();
+ if(e.target.id==="edit"){if(S.sample){S.sample=false}S.step=0;renderQuiz();show("v-quiz")}
+ if(e.target.id==="again"){$("nm").value=S.name;S.ans={};S.notes={};S.sample=false;S.step=0;show("v-intro")}
+});
+document.addEventListener("input",e=>{if(e.target.classList&&e.target.classList.contains("nm"))S.name=e.target.value.trim()});
+$("dl-q-intro").addEventListener("click",()=>pdfQuestions());
+
+/* PDF */
+let DL=null;try{if(window.claude&&window.claude.use)window.claude.use("downloads").then(d=>DL=d).catch(()=>{})}catch(e){}
+const clean=s=>String(s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,"-").replace(/…/g,"...").replace(/·/g,"|").replace(/™/g,"(TM)").replace(/®/g,"(R)");
+const INK=[35,33,30],MUTE=[107,100,91],GOLD=[156,111,69],STONE=[240,235,227],LINE=[220,213,202];
+const PW=210,PH=297,M=18;
+function newDoc(){if(!window.jspdf){toast("The PDF tool didn't load. Check your connection and try again.");return null}return new window.jspdf.jsPDF({unit:"mm",format:"a4"})}
+function writer(doc){
+ const o={y:M};
+ o.need=h=>{if(o.y+h>PH-22){doc.addPage();o.y=M+2}};
+ o.text=(t,{size=10.5,style="normal",font="helvetica",color=INK,x=M,w=PW-2*M,gap=1.5}={})=>{
+  doc.setFont(font,style);doc.setFontSize(size);doc.setTextColor(...color);
+  const lh=size*0.3528*1.38,lines=doc.splitTextToSize(clean(t),w);
+  for(const ln of lines){o.need(lh);doc.text(ln,x,o.y+lh*0.75);o.y+=lh}o.y+=gap};
+ o.rule=(c=LINE)=>{o.need(4);doc.setDrawColor(...c);doc.setLineWidth(0.3);doc.line(M,o.y,PW-M,o.y);o.y+=4};
+ return o}
+function header(doc,o,sub){
+ doc.setFont("times","normal");doc.setFontSize(12);doc.setTextColor(...INK);doc.text("DEEPA",M,o.y+4);
+ const dw=doc.getTextWidth("DEEPA ");doc.setFont("times","italic");doc.setTextColor(...GOLD);doc.text("Rao",M+dw,o.y+4);
+ doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(...MUTE);doc.text("deeparao.uk  |  Ctrl + Alt + Govern",PW-M,o.y+4,{align:"right"});
+ o.y+=10;o.rule();o.y+=2;
+ o.text("Board Effectiveness Check",{font:"times",size:26,gap:1});
+ if(S.name)o.text("Prepared for: "+S.name,{font:"times",style:"italic",size:14,color:GOLD,gap:1});
+ o.text(sub,{size:10.5,color:MUTE,gap:4});
+}
+function footer(doc){
+ const n=doc.getNumberOfPages();
+ for(let i=1;i<=n;i++){doc.setPage(i);doc.setDrawColor(...LINE);doc.setLineWidth(0.3);doc.line(M,PH-14,PW-M,PH-14);
+  doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(...MUTE);
+  doc.text("Deepa Rao  |  deeparao.uk  |  Ctrl + Alt + Govern",M,PH-9);doc.text(`Page ${i} of ${n}`,PW-M,PH-9,{align:"right"})}}
+function closing(o){
+ o.y+=4;o.rule();
+ o.text("About this check",{style:"bold",size:9.5,gap:0.5});
+ o.text("Designed by Deepa Rao, Chartered Accountant, as a self-reflection tool. It is not a formal board evaluation and does not replace independent advice. Your answers were processed only in your browser and were not stored or retained by the website owner. More at deeparao.uk.",{size:9,color:MUTE});
+ o.text(`(c) ${new Date().getFullYear()} Deepa Rao. You may share this document unaltered, with credit.`,{size:8.5,color:MUTE});
+}
+async function deliver(doc,name){
+ if(DL){try{await DL.save({filename:name,data:doc.output("blob")});toast("PDF saved");}catch(e){toast(e&&e.code==="declined"?"Download cancelled":"This view can't save files. Open the page in a browser to download.")}return}
+ doc.save(name);toast("PDF downloaded");
+}
+const slug=()=>{const n=S.name.replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);return n?"-"+n:""};
+const today=()=>new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+function pdfQuestions(){
+ const doc=newDoc();if(!doc)return;const o=writer(doc);const lens=S.lens?L():LENSES[0];const v=lens.v;
+ header(doc,o,`Questions only  |  Worded for: ${lens.short}  |  ${today()}`);
+ o.text("Score each statement from 1 to 5, or tick ? if you are not sure. Not sure answers are left out of the score, but they are worth discussing.",{color:MUTE,gap:2});
+ const key=obs()&&S.lens?SCALE_O:SCALE.map(s=>s[0]+": "+s[1]);
+ o.text("1 "+key[0]+"   2 "+key[1]+"   3 "+key[2]+"   4 "+key[3]+"   5 "+key[4],{size:9,color:MUTE,gap:4});
+ THEMES.forEach((t,ti)=>{o.need(26);o.y+=2;o.text(t.n,{font:"times",size:16,color:GOLD,gap:0.5});o.text(t.d,{size:9.5,color:MUTE,gap:2.5});
+  Q.filter(q=>q.t===ti).forEach(q=>{o.need(24);o.text(`${q.id+1}.  ${q[v]}`,{size:10.5,gap:1.5});
+   let x=M+5;doc.setDrawColor(...MUTE);doc.setLineWidth(0.25);doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(...MUTE);
+   ["1","2","3","4","5","?"].forEach(lab=>{doc.rect(x,o.y,4.2,4.2);doc.text(lab,x+5.6,o.y+3.3);x+=14});
+   doc.text("Notes",x+4,o.y+3.3);doc.setDrawColor(...LINE);doc.line(x+15,o.y+4,PW-M,o.y+4);o.y+=10})});
+ closing(o);footer(doc);deliver(doc,`Board-Effectiveness-Check-Questions${slug()}.pdf`);
+}
+function pdfAssessment(){
+ const doc=newDoc();if(!doc)return;const o=writer(doc);const r=calc();const v=L().v;
+ header(doc,o,`My assessment  |  Answering as: ${L().short}  |  ${today()}${S.sample?"  |  SAMPLE ANSWERS":""}`);
+ doc.setFillColor(...STONE);doc.roundedRect(M,o.y,PW-2*M,30,3,3,"F");
+ doc.setFont("times","normal");doc.setFontSize(34);doc.setTextColor(...INK);doc.text(r.avg===null?"n/a":f1(r.avg),M+8,o.y+19);
+ doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(...MUTE);doc.text("out of 5",M+8,o.y+25);
+ doc.setFont("times","italic");doc.setFontSize(17);doc.setTextColor(...GOLD);doc.text(r.band?r.band[1]:"Not enough evidence",M+40,o.y+11);
+ doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(...INK);
+ doc.text(doc.splitTextToSize(clean(r.band?r.band[2]:"Every answer was Not sure."),PW-2*M-48),M+40,o.y+17);o.y+=36;
+ o.text(`${r.answered} scored answers${r.unsure?`, ${r.unsure} marked Not sure`:""}.`,{size:9,color:MUTE,gap:3});
+ o.text("Scores by theme",{font:"times",size:15,gap:1.5});
+ r.th.forEach(t=>{o.need(8);doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(...INK);doc.text(clean(t.n),M,o.y+4);
+  const bx=M+66,bw=PW-2*M-80;doc.setFillColor(...STONE);doc.roundedRect(bx,o.y+1.3,bw,3.4,1.5,1.5,"F");
+  if(t.avg){doc.setFillColor(...GOLD);doc.roundedRect(bx,o.y+1.3,bw*t.avg/5,3.4,1.5,1.5,"F")}
+  doc.text(f1(t.avg),PW-M,o.y+4,{align:"right"});o.y+=7.5});
+ o.y+=3;
+ o.text("Where it is strongest",{font:"times",size:15,gap:1});
+ r.strengths.forEach(t=>o.text(`${t.n} (${f1(t.avg)}). Protect what works here and make sure it doesn't depend on one person.`,{gap:1.5}));
+ o.y+=2;o.text("Where to focus first",{font:"times",size:15,gap:1});
+ r.prios.forEach(t=>{const q=r.weakest(t);o.text(`${t.n} (${f1(t.avg)})`,{style:"bold",gap:0.5});if(q)o.text("Model practice: "+q.g,{gap:2,color:MUTE})});
+ o.y+=2;o.text("What to do next",{font:"times",size:15,gap:1});
+ NEXT[S.lens].forEach(x=>o.text("-  "+x,{gap:1}));
+ o.y+=6;o.need(70);
+ o.text("Your answers, with model practice",{font:"times",size:20,gap:3});
+ THEMES.forEach((t,ti)=>{o.need(20);o.y+=2;o.text(`${t.n}   ${f1(r.th[ti].avg)}`,{font:"times",size:15,color:GOLD,gap:2});
+  Q.filter(q=>q.t===ti).forEach(q=>{const a=S.ans[q.id];o.need(26);
+   o.text(`${q.id+1}.  ${q[v]}`,{style:"bold",size:10,gap:0.8});
+   o.text(`Your score: ${a===undefined?"Not answered":a===0?"Not sure":a+" - "+SCALE[a-1][0]}`,{size:9.5,color:a>0&&a<=2?GOLD:INK,gap:0.8});
+   if(S.notes[q.id]&&S.notes[q.id].trim())o.text("Your note: "+S.notes[q.id].trim(),{size:9.5,style:"italic",gap:0.8});
+   o.text("What good looks like: "+q.g,{size:9,color:MUTE,gap:0.6});
+   o.text("Where to look: "+q.w,{size:8.5,color:MUTE,gap:3.5})});
+  if(t.fw)o.text(clean(t.fw[0])+": trustairs.uk",{size:9,color:GOLD,gap:3})});
+ closing(o);footer(doc);deliver(doc,`Board-Effectiveness-Assessment${S.sample?"-Sample":""}${slug()}.pdf`);
+}
+}
+</script>
+</body>
+</html>
