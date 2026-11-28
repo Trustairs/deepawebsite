@@ -1,151 +1,110 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - Deepa Rao</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-        :root{
-            --navy:#081E34; --navy2:#0B2D4E; --blue:#0A5C8A; --blue2:#0E7BAD;
-            --teal:#0099BB; --cyan:#00C4D4; --cyan2:#4DD9E6; --cyan3:#A8EBF2;
-            --white:#FFFFFF; --off:#F4FBFD; --pale:#E0F5F9;
-            --border:#B8E0EA; --ink:#081E34; --ink2:#1A3A50; --muted:#5A7A8A;
-            --serif:'Playfair Display',Georgia,serif;
-            --sans:'DM Sans',system-ui,sans-serif;
-            --r:8px; --t:0.3s cubic-bezier(.4,0,.2,1);
-        }
-        html{scroll-behavior:smooth}
-        body{font-family:var(--sans);font-weight:300;color:var(--ink);background:var(--white);line-height:1.7;overflow-x:hidden}
-        nav{
-            position:fixed;top:0;left:0;right:0;z-index:200;
-            display:flex;align-items:center;justify-content:space-between;
-            padding:0 5vw;height:68px;
-            background:var(--navy);
-            border-bottom:3px solid var(--teal);
-            box-shadow:0 4px 24px rgba(8,30,52,0.35);
-        }
-        .nav-logo{font-family:var(--serif);font-size:1.3rem;font-weight:400;color:var(--white);text-decoration:none;white-space:nowrap}
-        .nav-logo span{font-style:italic;color:var(--cyan)}
-        .nav-links{display:flex;align-items:center;gap:1.8rem;list-style:none;margin:0;padding:0}
-        .nav-links a{
-            font-family:var(--sans);font-size:0.72rem;font-weight:600;
-            letter-spacing:0.1em;text-transform:uppercase;
-            color:rgba(255,255,255,0.82);text-decoration:none;
-            position:relative;padding-bottom:3px;
-            transition:color var(--t);
-        }
-        .nav-links a::after{
-            content:'';position:absolute;bottom:-1px;left:0;right:0;
-            height:2px;background:var(--cyan);
-            transform:scaleX(0);transform-origin:left;
-            transition:transform 0.25s ease;
-        }
-        .nav-links a:hover{color:var(--white)}
-        .nav-links a:hover::after{transform:scaleX(1)}
-        .nav-links a.cta{
-            background:linear-gradient(135deg,var(--teal),var(--cyan));
-            color:var(--white)!important;padding:0.5rem 1.3rem;border-radius:99px;
-            letter-spacing:0.08em;
-        }
-        .nav-links a.cta::after{display:none}
-        .nav-links a.cta:hover{opacity:0.88;color:var(--white)!important}
-        .burger{
-            display:none;flex-direction:column;gap:5px;
-            background:none;border:none;padding:8px;cursor:pointer;
-        }
-        .burger span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;transition:var(--t)}
-        .mob{
-            display:none;position:fixed;inset:0;
-            background:var(--navy);z-index:190;
-            flex-direction:column;align-items:stretch;justify-content:center;
-            gap:0;border-top:3px solid var(--teal);
-        }
-        .mob.open{display:flex}
-        .mob a{
-            font-family:var(--serif);font-size:1.7rem;font-style:italic;font-weight:400;
-            color:rgba(255,255,255,0.85);text-decoration:none;
-            padding:0.75rem 2.5rem;text-align:center;
-            border-bottom:1px solid rgba(255,255,255,0.08);
-            transition:color var(--t),background var(--t);
-        }
-        .mob a:first-of-type{border-top:1px solid rgba(255,255,255,0.08)}
-        .mob a:hover,.mob a:focus{color:var(--cyan);background:rgba(255,255,255,0.05)}
-        .mob-cta-wrap{display:flex;justify-content:center;padding:1.8rem}
-        .mob a.mob-cta{
-            font-family:var(--sans)!important;font-size:0.82rem!important;
-            font-style:normal!important;font-weight:700!important;
-            letter-spacing:0.1em;text-transform:uppercase;
-            background:linear-gradient(135deg,var(--teal),var(--cyan))!important;
-            color:var(--white)!important;
-            border-radius:99px;border:none;
-            padding:0.85rem 2.5rem!important;
-            width:auto;display:inline-block;
-        }
-        .mob a.mob-cta:hover{opacity:0.88}
-        .mob-x{
-            position:absolute;top:1.1rem;right:5vw;
-            font-size:1.4rem;line-height:1;
-            color:rgba(255,255,255,0.5);background:none;border:none;cursor:pointer;
-            padding:0.5rem;border-radius:4px;transition:color var(--t);
-        }
-        .mob-x:hover{color:var(--white)}
-        section{padding:6.5rem 5vw}
-        .wrap{max-width:800px;margin:0 auto}
-        h1{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:400;color:var(--navy);margin-bottom:2rem;text-align:center}
-        h2{font-family:var(--serif);font-size:1.5rem;font-weight:500;color:var(--navy);margin:2rem 0 1rem}
-        p{margin-bottom:1.5rem}
-        ul{margin:1rem 0;padding-left:2rem}
-        li{margin-bottom:0.5rem}
-        a{color:var(--teal);text-decoration:none}
-        a:hover{text-decoration:underline}
-        .back-link{display:block;text-align:center;margin-top:3rem;padding:1rem 2rem;background:var(--pale);border-radius:var(--r);color:var(--navy);text-decoration:none;font-weight:500}
-        .back-link:hover{background:var(--off)}
-        @media(max-width:768px){
-            .nav-links{display:none}
-            .burger{display:flex}
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy - Deepa Rao</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap">
+<script>(function(){try{var t=localStorage.getItem("dr3-theme-w");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();document.documentElement.classList.add("mo-js");</script>
+<style>
+/* VOICE: calm and legible, a legal page in the house style
+   IDEA: a well-set policy document
+   PICTURE: drifting colour behind the title, sections rising in as you read
+   COLOUR and TYPE: deeparao.uk neutrals with the ToolKit's warm accents; Newsreader + Hanken Grotesk
+   LAYOUT: bar, title band, contents row, one readable column, footer */
+:root{--page:#F1F0EE;--panel:#FFFFFF;--greige:#E3DED7;--stone:#CFC8BF;--ink:#2A2724;--mute:#6E675F;--line:#DAD5CE;--brass:#9C7A3C;--brass-d:#6E5527;--bar-bg:rgba(241,240,238,.94);
+ --c1:#C8693F;--c2:#5E8C6A;--c3:#3F7F8C;--c4:#7A5C8E;--c5:#D19A2E;--c6:#4F6FA8;--c7:#C2577A;--c8:#7D8B3A;
+ --serif:"Newsreader",Georgia,serif;--sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+[data-theme=dark]{--page:#1B1917;--panel:#232120;--greige:#2B2826;--stone:#4C4741;--ink:#EFEDE9;--mute:#B0A99F;--line:#3A3632;--brass:#C2A267;--brass-d:#D3B77F;--bar-bg:rgba(27,25,23,.92)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}p{margin:0}
+h1,h2{margin:0;font-family:var(--serif);font-weight:300;line-height:1.06;letter-spacing:-.015em;text-wrap:balance}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,20px)}
+/* bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--bar-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar__in{max-width:1320px;margin:0 auto;padding:0 24px;min-height:68px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.mark{text-decoration:none;font-family:var(--serif);font-size:1.3rem;white-space:nowrap}
+.mark small{font-family:var(--sans);font-size:.72rem;font-weight:600;color:var(--brass-d);margin-left:4px;vertical-align:.5em}
+.secnav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.secnav::-webkit-scrollbar{display:none}
+.secnav a{flex:none;padding:7px 11px;text-decoration:none;color:var(--mute);font-size:.9rem;white-space:nowrap}.secnav a:hover{color:var(--ink)}
+.secnav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:6px}
+.theme{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--stone);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.theme svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.theme .sun{display:none}[data-theme=dark] .theme .sun{display:block}[data-theme=dark] .theme .moon{display:none}
+/* head with drifting colour */
+.head{position:relative;padding:clamp(56px,8vw,100px) 0 clamp(40px,5vw,60px)}
+.fx{position:absolute;inset:0 0 -320px 0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.38;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+[data-theme=dark] .blob{opacity:.22}
+.b1{width:420px;height:420px;background:var(--c1);top:-160px;right:6%}
+.b2{width:360px;height:360px;background:var(--c3);top:40px;right:-120px;animation-duration:22s;animation-delay:-6s}
+.b3{width:300px;height:300px;background:var(--c5);bottom:-180px;left:28%;animation-duration:20s;animation-delay:-3s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-40px,30px) scale(1.08)}100%{transform:translate(30px,-20px) scale(.95)}}
+.head .wrap{position:relative}
+.kick{font-size:.88rem;font-weight:600;color:var(--brass-d);margin-bottom:12px}
+.head h1{font-size:clamp(2.8rem,7vw,4.6rem)}
+.head h1 em{font-style:italic;background:linear-gradient(90deg,var(--c1),var(--c7),var(--c4),var(--c3),var(--c1));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s linear infinite;padding-right:.08em}
+@keyframes sheen{to{background-position:300% 0}}
+.head p.lead{font-size:1.1rem;color:var(--mute);margin-top:14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.toc a{font-size:.86rem;text-decoration:none;padding:6px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.toc a:hover{border-color:var(--brass);transform:translateY(-2px)}
+.doc{position:relative;z-index:1;padding:8px 0 clamp(64px,8vw,104px)}
+.doc .col{max-width:760px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(24px,5vw,56px)}
+.doc h2{font-size:clamp(1.6rem,3vw,2rem);font-weight:400;margin:44px 0 12px;scroll-margin-top:90px}
+.doc h2:first-of-type{margin-top:28px}
+.doc h2 .n{color:var(--c1);font-style:italic;margin-right:.25em}
+.doc h3{font-family:var(--serif);font-weight:400;font-size:1.25rem;margin:26px 0 8px}
+.doc p{margin:0 0 14px}
+.doc ul{margin:0 0 16px;padding-left:1.2em}.doc li{margin-bottom:8px}.doc li::marker{color:var(--brass)}
+.doc strong{font-weight:600}
+.doc a{color:var(--brass-d);text-underline-offset:4px}
+.back{display:inline-flex;align-items:center;gap:10px;margin-top:30px;font-weight:600;text-decoration:none;color:var(--ink)!important}
+.back i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--page);font-style:normal;transition:transform .3s,background .3s}
+.back:hover i{transform:translateX(-6px);background:var(--c1)}
+.mo-js .mo-r{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.mo-js .mo-r.mo-in{opacity:1;transform:none}
+.rise{opacity:0;transform:translateY(26px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+@media(max-width:760px){.bar__in{gap:4px 12px;padding:10px 16px 4px}.secnav{order:3;width:100%;margin-left:-11px}.theme{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.rise,.mo-js .mo-r{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-    <nav>
-        <a href="index.html" class="nav-logo">Deepa <span>Rao</span></a>
-        <ul class="nav-links">
-            <li><a href="index.html#about">About</a></li>
-            <li><a href="index.html#frameworks">Frameworks</a></li>
-            <li><a href="index.html#newsletter">Newsletter</a></li>
-            <li><a href="index.html#courses">Courses</a></li>
-            <li><a href="index.html#events">Events</a></li>
-            <li><a href="index.html#gallery">Gallery</a></li>
-            <li><a href="index.html#videos">Videos</a></li>
-            <li><a href="index.html#connect" class="cta">Connect</a></li>
-            <li><a href="privacy.html">Privacy</a></li>
-        </ul>
-        <button class="burger" onclick="openMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
-    </nav>
+<header class="bar"><div class="bar__in">
+ <a class="mark" href="index.html" aria-label="Deepa Rao CA, home">Deepa Rao<small>CA</small></a>
+ <nav class="secnav" aria-label="Sections">
+  <a href="index.html#frameworks">Frameworks</a>
+  <a href="index.html#voices">Thought leadership</a>
+  <a href="index.html#writing">Newsletter</a>
+  <a href="index.html#resources">White papers</a>
+  <a href="index.html#speaking">Speaking</a>
+  <a href="toolkit.html" >ToolKit</a>
+  <a href="index.html#about">About</a>
+  <a href="index.html#contact">Contact</a>
+ </nav>
+ <button class="theme" id="theme" type="button" aria-label="Switch light or dark mode">
+  <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+ </button>
+</div></header>
 
-    <div class="mob" id="mob">
-        <button class="mob-x" onclick="closeMenu()" aria-label="Close menu">✕</button>
-        <a href="index.html#about" onclick="closeMenu()">About</a>
-        <a href="index.html#frameworks" onclick="closeMenu()">Frameworks</a>
-        <a href="index.html#newsletter" onclick="closeMenu()">Newsletter</a>
-        <a href="index.html#courses" onclick="closeMenu()">Courses</a>
-        <a href="index.html#events" onclick="closeMenu()">Events</a>
-        <a href="index.html#gallery" onclick="closeMenu()">Gallery</a>
-        <a href="index.html#videos" onclick="closeMenu()">Videos</a>
-        <a href="privacy.html" onclick="closeMenu()">Privacy</a>
-        <div class="mob-cta-wrap">
-            <a href="index.html#connect" class="mob-cta" onclick="closeMenu()">Connect</a>
-        </div>
-    </div>
-
-    <section>
-        <div class="wrap">
-            <h1>Privacy Policy</h1>
-            <p><strong>Last updated:</strong> 14 November 2026</p>
+<main>
+ <section class="head">
+  <div class="fx" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+  <div class="wrap">
+   <p class="kick">Legal</p>
+   <h1>Privacy <em>Policy</em></h1>
+   <p class="lead">How this website handles your information, cookies and analytics.</p>
+   <nav class="toc" id="toc" aria-label="Sections of this policy"></nav>
+  </div>
+ </section>
+ <section class="doc"><div class="wrap"><article class="col rise" id="doc">
+<p><strong>Last updated:</strong> 14 November 2026</p>
 
             <h2>1. Introduction</h2>
             <p>This Privacy Policy describes how Deepa Rao ("we", "us", or "our") collects, uses, and protects your personal information when you visit our website (deeparao.uk) or interact with our services. We are committed to protecting your privacy and complying with the UK GDPR and EU GDPR regulations.</p>
@@ -242,14 +201,31 @@
                 <li>Email: deeparao@trustairs.uk</li>
                 <li>Website: <a href="https://www.deeparao.uk">www.deeparao.uk</a></li>
             </ul>
+  <a href="index.html" class="back"><i>&larr;</i>Back to home</a>
+ </article></div></section>
+</main>
 
-            <a href="index.html" class="back-link">← Back to Home</a>
-        </div>
-    </section>
+<footer><div class="wrap">
+ <span>&copy; <span id="yr">2026</span> Deepa Rao CA · <a href="index.html">deeparao.uk</a> · Ctrl + Alt + Govern</span>
+ <a href="privacy.html">Privacy &amp; cookies</a>
+</div></footer>
 
-    <script>
-        function openMenu(){document.getElementById('mob').classList.add('open')}
-        function closeMenu(){document.getElementById('mob').classList.remove('open')}
-    </script>
+<script>
+{
+const $=id=>document.getElementById(id);
+$("yr").textContent=new Date().getFullYear();
+$("theme").addEventListener("click",()=>{const r=document.documentElement,next=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",next);try{localStorage.setItem("dr3-theme-w",next)}catch(e){}});
+/* numbered headings and a contents row */
+const hs=[...document.querySelectorAll("#doc h2")];
+hs.forEach((h,i)=>{const m=h.textContent.match(/^(\d+)\.\s*(.*)$/);if(!h.id)h.id="s"+(i+1);if(m){h.textContent="";const n=document.createElement("span");n.className="n";n.textContent=m[1]+".";h.append(n,m[2]);}
+ const a=document.createElement("a");a.href="#"+h.id;a.textContent=m?m[2]:h.textContent;$("toc").appendChild(a)});
+/* reveal on scroll */
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const els=[...document.querySelectorAll("#doc h2,#doc h3,#doc>p,#doc>ul")];
+if("IntersectionObserver" in window&&!reduce){els.forEach(e=>e.classList.add("mo-r"));const io=new IntersectionObserver(en=>en.forEach(x=>{if(x.isIntersecting){x.target.classList.add("mo-in");io.unobserve(x.target)}}),{threshold:.1});els.forEach(e=>io.observe(e));
+ setTimeout(()=>els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add("mo-in")}),1500)}
+else document.documentElement.classList.remove("mo-js");
+}
+</script>
 </body>
 </html>
