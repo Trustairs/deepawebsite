@@ -437,6 +437,11 @@ footer{background:var(--dark);color:var(--dark-mute);border-top:1px solid var(--
 .g-bubble.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.g-bubble{transition:none}}
 
+/* hero photo: slow drift after it fades in */
+.hero__pic{overflow:hidden}
+.hero__pic img{animation:mo-zoom 1.8s cubic-bezier(.2,.7,.2,1) both,hero-drift 16s ease-in-out 1.8s infinite alternate}
+@keyframes hero-drift{from{transform:scale(1)}to{transform:scale(1.06) translate(-1.2%,-1%)}}
+
 /* ---------- social media ---------- */
 .soc__top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px}
 .soc__top .lead{margin:18px 0 0;max-width:58ch}
@@ -1001,11 +1006,11 @@ footer{background:var(--dark);color:var(--dark-mute);border-top:1px solid var(--
 
   if (stage && window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
-    let GH = 0, GW = 0, SW = 0, SHh = 0, cur = null, tl = null, hideT = 0, lastW = innerWidth;
+    let GH = 0, GW = 0, SW = 0, SHh = 0, cur = null, tl = null, hideT = 0, lastW = innerWidth, idle = null;
 
     function size() {
       const vh = stage.clientHeight;
-      GH = innerWidth <= 640 ? 96 : Math.max(120, Math.min(175, vh * .2));
+      GH = innerWidth <= 640 ? 120 : Math.max(150, Math.min(230, vh * .27));
       GW = GH * RATIO; SW = GW * 1.5; SHh = GW * .32;
       gsap.set(pos, { width: GW, height: GH });
       gsap.set(sh, { width: SW, height: SHh });
@@ -1035,6 +1040,7 @@ footer{background:var(--dark);color:var(--dark-mute);border-top:1px solid var(--
       pos.dataset.side = side;
       bub.textContent = SAY[id] || '';
       bub.classList.add('on');
+      if (!reduce) { if (idle) idle.kill(); idle = gsap.to(body, { scaleY: 1.018, scaleX: .994, rotation: 1.2, duration: 1.9, ease: 'sine.inOut', yoyo: true, repeat: -1 }); }
       if (id !== 'top') hideT = setTimeout(() => bub.classList.remove('on'), 6500);
     }
     function place(id) {
@@ -1052,7 +1058,7 @@ footer{background:var(--dark);color:var(--dark-mute);border-top:1px solid var(--
       const dist = Math.hypot(x1 - x0, y1 - y0);
       const arc = Math.max(70, Math.min(170, dist * .3));
       const peak = Math.min(y0, y1) - arc, dir = Math.sign(x1 - x0), F = .4, half = F / 2;
-      clearTimeout(hideT); bub.classList.remove('on');
+      clearTimeout(hideT); bub.classList.remove('on'); if (idle) { idle.kill(); idle = null; } gsap.set(body, { rotation: 0 });
       if (tl) tl.kill();
       tl = gsap.timeline({ onComplete: () => say(id, a.side) });
       tl.to(body, { scaleY: .88, scaleX: 1.08, duration: .09, ease: 'power2.out' })
