@@ -241,6 +241,7 @@ $("lenses").innerHTML=LENSES.map(l=>`<button class="lens" data-l="${l.id}" aria-
 $("lens-select").innerHTML=LENSES.map(l=>`<option value="${l.id}">${l.short}</option>`).join("");
 function setLens(id){S.lens=id;for(const b of document.querySelectorAll(".lens"))b.setAttribute("aria-pressed",b.dataset.l===id);
  $("lens-select").value=id;$("lens-help").textContent=LENS_INTRO[id];$("start").disabled=false}
+{const h=location.hash.slice(1);if(LENSES.some(l=>l.id===h)){setLens(h);$("lenses").scrollIntoView({block:"center"})}}
 $("lenses").addEventListener("click",e=>{const b=e.target.closest(".lens");if(b)setLens(b.dataset.l)});
 $("start").addEventListener("click",()=>{S.sample=false;S.step=0;renderQuiz();show("v-quiz")});
 $("demo").addEventListener("click",()=>{if(!S.lens)setLens("board");S.sample=true;S.ans={};S.notes={};SAMPLE.forEach((v,i)=>S.ans[i]=v);

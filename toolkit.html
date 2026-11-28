@@ -4,64 +4,142 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ToolKit | Deepa Rao</title>
-<meta name="description" content="Free, practical governance tools by Deepa Rao CA, for boards, upcoming leaders, students and curious readers. Each runs in your browser and keeps nothing.">
+<meta name="description" content="Free, practical governance tools by Deepa Rao CA, for boards, upcoming leaders, students and curious readers. Start with the Board Effectiveness Assessment. Nothing you enter is retained.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap">
 <script>(function(){try{var t=localStorage.getItem("dr3-theme-w");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
 <style>
-/* VOICE: calm, generous, practical; a shelf of working tools
-   IDEA: a well-kept reference shelf in a boardroom library
-   PICTURE: each tool card carries a small drawing of what it does
-   COLOUR and TYPE: deeparao.uk system; wall greige, panel white, ink, brass; Newsreader + Hanken Grotesk
-   LAYOUT: bar and nav as the main site; title band; card grid that grows; quiet footer */
-:root{--page:#F1F0EE;--panel:#FFFFFF;--greige:#E3DED7;--stone:#CFC8BF;--ink:#2A2724;--mute:#6E675F;--line:#DAD5CE;--brass:#9C7A3C;--brass-d:#6E5527;--btn:#2A2724;--btn-ink:#fff;--bar-bg:rgba(241,240,238,.94);
+/* VOICE: warm, confident, inviting; a place to linger and learn, not a link list
+   IDEA: a boardroom library shelf where every tool can be picked up and tried on the spot
+   PICTURE: a large brass radar that draws itself; a live one-question taster on an ink band
+   COLOUR and TYPE: deeparao.uk system; wall greige, panel white, ink bands, brass; Newsreader + Hanken Grotesk
+   LAYOUT: hero split, ink taster band, audiences, themes, take-away, shelf, built-by, footer */
+:root{--page:#F1F0EE;--panel:#FFFFFF;--greige:#E3DED7;--stone:#CFC8BF;--ink:#2A2724;--mute:#6E675F;--line:#DAD5CE;--brass:#9C7A3C;--brass-d:#6E5527;--brass-soft:#EFE6D4;
+ --btn:#2A2724;--btn-ink:#fff;--bar-bg:rgba(241,240,238,.94);--dark:#2A2724;--dark-ink:#F1F0EE;--dark-mute:#B9B2A8;--dark-line:rgba(255,255,255,.16);--dark-brass:#C2A267;
  --serif:"Newsreader",Georgia,serif;--sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
-[data-theme=dark]{--page:#1B1917;--panel:#232120;--greige:#2B2826;--stone:#4C4741;--ink:#EFEDE9;--mute:#B0A99F;--line:#3A3632;--brass:#C2A267;--brass-d:#D3B77F;--btn:#EFEDE9;--btn-ink:#1B1917;--bar-bg:rgba(27,25,23,.92)}
+[data-theme=dark]{--page:#1B1917;--panel:#232120;--greige:#2B2826;--stone:#4C4741;--ink:#EFEDE9;--mute:#B0A99F;--line:#3A3632;--brass:#C2A267;--brass-d:#D3B77F;--brass-soft:#352D20;
+ --btn:#EFEDE9;--btn-ink:#1B1917;--bar-bg:rgba(27,25,23,.92);--dark:#121110}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
-a{color:inherit}
-h1,h2,h3{margin:0;font-family:var(--serif);font-weight:300;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
-:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:3px}
+a{color:inherit}img{max-width:100%;display:block}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:300;line-height:1.06;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(2rem,4vw,2.9rem)}h3{font-size:1.45rem;font-weight:400;line-height:1.2}
+h1 em,h2 em{font-style:italic;color:var(--brass)}
+p{margin:0}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,20px)}
+.sec{padding:clamp(64px,9vw,112px) 0}
+.kick{font-size:.88rem;font-weight:600;color:var(--brass-d);margin-bottom:12px}
+.lead{font-size:1.13rem;color:var(--mute);max-width:58ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:13px 26px;border-radius:999px;border:1px solid var(--btn);background:var(--btn);color:var(--btn-ink);font:600 .97rem var(--sans);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--stone)}.btn--ghost:hover{border-color:var(--ink)}
+.btn span{transition:transform .2s}.btn:hover span{transform:translateX(3px)}
+/* bar */
 .bar{position:sticky;top:0;z-index:20;background:var(--bar-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .bar__in{max-width:1320px;margin:0 auto;padding:0 24px;min-height:68px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .mark{text-decoration:none;font-family:var(--serif);font-size:1.3rem;white-space:nowrap}
 .mark small{font-family:var(--sans);font-size:.72rem;font-weight:600;color:var(--brass-d);margin-left:4px;vertical-align:.5em}
-.secnav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-.secnav::-webkit-scrollbar{display:none}
-.secnav a{flex:none;padding:7px 11px;text-decoration:none;color:var(--mute);font-size:.9rem;white-space:nowrap}
-.secnav a:hover{color:var(--ink)}
+.secnav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.secnav::-webkit-scrollbar{display:none}
+.secnav a{flex:none;padding:7px 11px;text-decoration:none;color:var(--mute);font-size:.9rem;white-space:nowrap}.secnav a:hover{color:var(--ink)}
 .secnav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:6px}
 .theme{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--stone);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .theme svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .theme .sun{display:none}[data-theme=dark] .theme .sun{display:block}[data-theme=dark] .theme .moon{display:none}
-.head{padding:clamp(48px,8vw,96px) 0 clamp(28px,4vw,44px)}
-.head h1{font-size:clamp(2.4rem,5.5vw,3.6rem)}
-.head h1 em{font-style:italic;color:var(--brass)}
-.head p{font-size:1.15rem;color:var(--mute);max-width:60ch;margin:16px 0 0}
-.keep{display:inline-flex;gap:10px;align-items:center;margin-top:22px;font-size:.95rem;background:var(--greige);padding:9px 16px;border-radius:14px}
-.keep::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brass)}
-.shelf{padding:0 0 clamp(64px,8vw,112px)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
-.tool{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:border-color .2s,transform .2s}
-a.tool:hover{border-color:var(--brass);transform:translateY(-2px)}
-.tool .pic{background:var(--greige);aspect-ratio:16/9;display:grid;place-items:center}
-.tool .pic svg{width:62%;height:auto;max-height:82%}
-.tool .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
-.kind{font-size:.85rem;color:var(--brass-d);font-weight:500}
-.tool h2{font-size:1.75rem;font-weight:400}
-.tool p{margin:0;color:var(--mute)}
-.facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.facts span{font-size:.82rem;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mute)}
-.go{margin-top:auto;padding-top:10px;font-weight:600;font-size:.95rem;text-decoration:underline;text-decoration-color:var(--brass);text-decoration-thickness:1.5px;text-underline-offset:5px}
+/* hero */
+.hero{padding:clamp(40px,6vw,80px) 0 clamp(48px,7vw,88px)}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(2.9rem,7vw,5rem)}
+.hero .lead{font-size:1.2rem}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:30px 0 32px}
+.stat b{display:block;font:300 2.3rem/1 var(--serif);color:var(--ink)}
+.stat span{font-size:.86rem;color:var(--mute)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.keep{display:flex;gap:10px;align-items:center;margin-top:24px;font-size:.92rem;color:var(--mute)}
+.keep svg{flex:none;width:18px;height:18px;stroke:var(--brass);fill:none;stroke-width:1.8}
+.radar{position:relative;background:var(--greige);border-radius:28px;aspect-ratio:1/1;max-height:520px;width:100%;overflow:hidden}
+.radar::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.45),transparent 55%);pointer-events:none}
+[data-theme=dark] .radar::after{background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.05),transparent 55%)}
+.radar svg{position:absolute;inset:0;width:100%;height:100%}
+.radar .poly{transform-origin:250px 250px;animation:grow 1.6s cubic-bezier(.2,.7,.2,1) .2s both}
+.radar .dot{animation:fade .5s ease 1.4s both}
+.rwrap{position:relative;padding-bottom:64px}
+.rwrap .tag{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:max-content;background:var(--panel);border-radius:14px;padding:12px 16px;box-shadow:0 8px 24px rgba(42,39,36,.10);font-size:.88rem;max-width:calc(100% - 48px)}
+.rwrap .tag b{display:block;font:400 1.5rem/1.1 var(--serif)}.rwrap .tag em{font-style:normal;color:var(--brass-d)}
+@keyframes grow{from{transform:scale(.05);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+/* taster */
+.taster{background:var(--dark);color:var(--dark-ink)}
+.taster .kick{color:var(--dark-brass)}.taster .lead{color:var(--dark-mute)}
+.taster h2 em{color:var(--dark-brass)}
+.t-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
+.t-card{background:rgba(255,255,255,.05);border:1px solid var(--dark-line);border-radius:22px;padding:clamp(22px,3.5vw,36px)}
+.t-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.88rem;color:var(--dark-mute)}
+.t-meta button{all:unset;cursor:pointer;color:var(--dark-brass);font-weight:600;padding:4px 0}
+.t-meta button:focus-visible{outline:2px solid var(--dark-brass);outline-offset:3px}
+.t-q{font:300 clamp(1.5rem,2.8vw,2rem)/1.25 var(--serif);margin:14px 0 22px}
+.t-scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.t-scale button{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--dark-line);border-radius:12px;min-height:64px;display:grid;place-items:center;text-align:center;padding:6px 2px;transition:background .2s,border-color .2s}
+.t-scale button b{font:500 1.25rem/1 var(--sans)}.t-scale button span{display:block;font-size:.74rem;color:var(--dark-mute);margin-top:3px}
+.t-scale button:hover{border-color:var(--dark-brass)}
+.t-scale button:focus-visible{outline:2px solid var(--dark-brass);outline-offset:2px}
+.t-scale button[aria-pressed=true]{background:var(--dark-brass);border-color:var(--dark-brass);color:#2A2724}.t-scale button[aria-pressed=true] span{color:#2A2724}
+.t-out{margin-top:22px;border-top:1px solid var(--dark-line);padding-top:20px}
+.t-out[hidden]{display:none}
+.t-verdict{font:italic 300 1.35rem/1.3 var(--serif);color:var(--dark-brass);margin-bottom:10px}
+.t-good{color:var(--dark-ink);opacity:.92}
+.t-good b{font-weight:600}
+.t-out .btn{margin-top:20px;background:var(--dark-ink);color:#2A2724;border-color:var(--dark-ink)}
+.t-hint{margin-top:16px;font-size:.88rem;color:var(--dark-mute)}
+/* audiences */
+.aud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.aud a{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;text-decoration:none;transition:border-color .2s,transform .2s}
+.aud a:hover{border-color:var(--brass);transform:translateY(-3px)}
+.aud svg{width:40px;height:40px;stroke:var(--brass);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.aud h3{font-size:1.35rem}.aud p{color:var(--mute);font-size:.95rem}
+.aud .go{margin-top:auto;font-weight:600;font-size:.92rem}
+/* themes */
+.themes{background:var(--panel);border-block:1px solid var(--line)}
+.th-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:36px}
+.th{background:var(--panel);padding:24px 22px;display:flex;flex-direction:column;gap:8px;transition:background .2s}
+.th:hover{background:var(--brass-soft)}
+.th svg{width:30px;height:30px;stroke:var(--brass);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.th h3{font-size:1.2rem}.th p{font-size:.92rem;color:var(--mute)}
+.th .fw{font-size:.8rem;font-weight:600;color:var(--brass-d);margin-top:auto}
+/* take-away */
+.take{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.paper{position:relative;max-width:400px;margin-inline:auto;width:100%}
+.paper svg{width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(42,39,36,.16))}
+.ticks{list-style:none;padding:0;margin:24px 0 30px;display:grid;gap:14px}
+.ticks li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px}
+.ticks svg{width:22px;height:22px;stroke:var(--brass);fill:none;stroke-width:2;margin-top:3px}
+.ticks b{font-weight:600}
+/* shelf */
+.shelf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.tool{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;text-decoration:none;transition:border-color .2s,transform .2s}
+a.tool:hover{border-color:var(--brass);transform:translateY(-3px)}
+.tool.feat{grid-row:span 2;background:var(--dark);color:var(--dark-ink);border-color:var(--dark)}
+.tool.feat p{color:var(--dark-mute)}.tool.feat .kind{color:var(--dark-brass)}
+.mini{width:100%;height:auto;margin:-4px 0 8px}
+.kind{font-size:.82rem;font-weight:600;color:var(--brass-d)}
+.tool p{color:var(--mute);font-size:.95rem}
+.tool .go{margin-top:auto;font-weight:600;font-size:.92rem;padding-top:6px}
 .tool.soon{background:transparent;border-style:dashed}
-.tool.soon .pic{background:transparent;border-bottom:1px dashed var(--line)}
+/* built by */
+.by{display:grid;grid-template-columns:150px minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:center;background:var(--greige);border-radius:24px;padding:clamp(22px,4vw,40px)}
+.by img{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:50% 18%}
+.by p{color:var(--mute);margin-top:10px;max-width:64ch}
+.by .ctas{margin-top:20px}
 footer{border-top:1px solid var(--line);padding:26px 0 36px;font-size:.9rem;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{text-decoration-color:var(--brass);text-underline-offset:4px}
+@media(max-width:960px){.aud,.th-grid,.shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.hero__grid,.t-grid,.take{grid-template-columns:1fr}.radar{max-height:440px;max-width:520px}}
 @media(max-width:760px){.bar__in{gap:4px 12px;padding:10px 16px 4px}.secnav{order:3;width:100%;margin-left:-11px}.theme{margin-left:auto}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:560px){.aud,.th-grid,.shelf-grid{grid-template-columns:1fr}.tool.feat{grid-row:auto}.rwrap .tag{width:calc(100% - 24px)}.by{grid-template-columns:1fr}.by img{width:110px;height:110px}.t-scale button span{font-size:.66rem}.stat b{font-size:2rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -84,50 +162,129 @@ footer a{text-decoration-color:var(--brass);text-underline-offset:4px}
 </div></header>
 
 <main>
- <section class="head"><div class="wrap">
-  <h1>The <em>ToolKit</em></h1>
-  <p>Practical tools for boards, upcoming leaders, students and anyone curious about how good governance works. Each one shows what good looks like, so you leave with model practice and something to take away.</p>
-  <span class="keep">We don't retain any information. Every tool runs in your browser and keeps nothing.</span>
- </div></section>
-
- <section class="shelf"><div class="wrap">
-  <div class="grid">
-
-   <!-- TOOL: Board Effectiveness Assessment. To add a tool, copy this <a class="tool"> block and change the link, picture and text. -->
-   <a class="tool" href="board-check.html">
-    <div class="pic" aria-hidden="true">
-     <svg viewBox="0 0 200 120">
-      <g fill="none" stroke="var(--stone)" stroke-width="1">
-       <polygon points="100,10 142,27 160,60 142,93 100,110 58,93 40,60 58,27"/>
-       <polygon points="100,35 125,45 135,60 125,75 100,85 75,75 65,60 75,45"/>
-       <line x1="100" y1="10" x2="100" y2="110"/><line x1="40" y1="60" x2="160" y2="60"/><line x1="58" y1="27" x2="142" y2="93"/><line x1="142" y1="27" x2="58" y2="93"/>
-      </g>
-      <polygon points="100,24 134,35 150,60 128,79 100,92 72,82 58,60 80,42" fill="var(--brass)" fill-opacity=".22" stroke="var(--brass)" stroke-width="2" stroke-linejoin="round"/>
-     </svg>
-    </div>
-    <div class="body">
-     <span class="kind">Interactive assessment</span>
-     <h2>Board Effectiveness Assessment</h2>
-     <p>24 questions across eight themes, from purpose and people to AI and sustainability oversight. Score each one, see model practice, and download your assessment as a PDF.</p>
-     <div class="facts"><span>About 10 minutes</span><span>For boards, leaders, students, curious readers</span><span>PDF take-away</span></div>
-     <span class="go">Start the assessment</span>
-    </div>
-   </a>
-
-   <div class="tool soon">
-    <div class="pic" aria-hidden="true">
-     <svg viewBox="0 0 200 120"><g fill="none" stroke="var(--stone)" stroke-width="1.5" stroke-dasharray="4 5"><rect x="62" y="22" width="76" height="76" rx="10"/><path d="M100 46v28M86 60h28"/></g></svg>
-    </div>
-    <div class="body">
-     <span class="kind">Coming next</span>
-     <h2>More tools on the way</h2>
-     <p>New checks and guides will appear here as the ToolKit grows. Is there a governance question you'd like a tool for?</p>
-     <a class="go" href="index.html#contact">Suggest a tool</a>
-    </div>
-   </div>
-
+<!-- HERO -->
+<section class="hero"><div class="wrap hero__grid">
+ <div>
+  <p class="kick">The ToolKit</p>
+  <h1>See your board the way <em>an assessor would.</em></h1>
+  <p class="lead">Free, practical governance tools for boards, upcoming leaders, students and the curious. Score honestly, see what good looks like, and leave with a take-away you can use on Monday.</p>
+  <div class="stats">
+   <div class="stat"><b>24</b><span>questions</span></div>
+   <div class="stat"><b>8</b><span>themes</span></div>
+   <div class="stat"><b>10</b><span>minutes</span></div>
+   <div class="stat"><b>0</b><span>data kept</span></div>
   </div>
- </div></section>
+  <div class="ctas">
+   <a class="btn" href="board-check.html">Start the Board Effectiveness Assessment <span>&rarr;</span></a>
+   <a class="btn btn--ghost" href="#try">Try one question first</a>
+  </div>
+  <p class="keep"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>We don't retain any information. Every tool runs in your browser and keeps nothing.</p>
+ </div>
+ <div class="rwrap"><div class="radar" aria-hidden="true">
+  <svg viewBox="-70 -10 640 500" id="hero-radar"></svg></div>
+  <div class="tag"><b>3.4 <em>Established</em></b>An example result: strong on purpose and people, thin on AI oversight.</div>
+ </div>
+</div></section>
+
+<!-- TASTER -->
+<section class="taster sec" id="try"><div class="wrap t-grid">
+ <div>
+  <p class="kick">Try it now</p>
+  <h2>One question. <em>Thirty seconds.</em></h2>
+  <p class="lead">Score your board on a single question from the assessment and see what good looks like straight away. Then decide if you want the other twenty-three.</p>
+ </div>
+ <div class="t-card">
+  <div class="t-meta"><span id="t-theme"></span><button type="button" id="t-next">Try another question &#8635;</button></div>
+  <p class="t-q" id="t-q"></p>
+  <div class="t-scale" id="t-scale" role="group" aria-label="Your score"></div>
+  <div class="t-out" id="t-out" hidden aria-live="polite">
+   <p class="t-verdict" id="t-verdict"></p>
+   <p class="t-good"><b>What good looks like:</b> <span id="t-good"></span></p>
+   <a class="btn" href="board-check.html">Take the full assessment <span>&rarr;</span></a>
+  </div>
+  <p class="t-hint" id="t-hint">1 is absent, 5 is embedded. Choose a score to see model practice.</p>
+ </div>
+</div></section>
+
+<!-- AUDIENCES -->
+<section class="sec"><div class="wrap">
+ <p class="kick">Choose your way in</p>
+ <h2>Written for <em>where you are.</em></h2>
+ <p class="lead">The same 24 questions, reworded for your vantage point, so a sitting director and a first-year student both get something real from it.</p>
+ <div class="aud">
+  <a href="board-check.html#board"><svg viewBox="0 0 48 48"><rect x="8" y="18" width="32" height="14" rx="3"/><path d="M14 32v8M34 32v8M16 18v-4a8 8 0 0 1 16 0v4"/></svg><h3>I sit on a board</h3><p>Directors, trustees, governors and committee members testing their own board.</p><span class="go">Start as a board member &rarr;</span></a>
+  <a href="board-check.html#leader"><svg viewBox="0 0 48 48"><path d="M8 38l10-10 7 7 15-17"/><path d="M30 18h10v10"/></svg><h3>I'm stepping up</h3><p>Executives, aspiring non-executives and future chairs preparing for the boardroom.</p><span class="go">Start as an upcoming leader &rarr;</span></a>
+  <a href="board-check.html#student"><svg viewBox="0 0 48 48"><path d="M4 18l20-9 20 9-20 9-20-9z"/><path d="M12 22v10c0 3 6 6 12 6s12-3 12-6V22M44 18v12"/></svg><h3>I'm studying governance</h3><p>Students, researchers and educators assessing a real organisation from public evidence.</p><span class="go">Start as a student &rarr;</span></a>
+  <a href="board-check.html#curious"><svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="12"/><path d="M30 30l10 10"/></svg><h3>I'm curious</h3><p>Investors, employees and interested readers who want to know what good governance looks like.</p><span class="go">Start as a curious reader &rarr;</span></a>
+ </div>
+</div></section>
+
+<!-- THEMES -->
+<section class="sec themes"><div class="wrap">
+ <p class="kick">What's inside</p>
+ <h2>Eight themes, from <em>purpose to AI.</em></h2>
+ <p class="lead">Classic board effectiveness, plus the two areas most boards now find hardest to oversee: artificial intelligence and sustainability.</p>
+ <div class="th-grid" id="themes"></div>
+</div></section>
+
+<!-- TAKE-AWAY -->
+<section class="sec"><div class="wrap take">
+ <div class="paper" aria-hidden="true">
+  <svg viewBox="0 0 300 400">
+   <rect x="0" y="0" width="300" height="400" rx="6" fill="var(--panel)"/>
+   <text x="24" y="34" font-family="Newsreader,Georgia,serif" font-size="13" fill="var(--ink)">Deepa Rao</text>
+   <rect x="24" y="44" width="252" height="1" fill="var(--line)"/>
+   <text x="24" y="78" font-family="Newsreader,Georgia,serif" font-size="21" fill="var(--ink)">Board Effectiveness</text>
+   <text x="24" y="102" font-family="Newsreader,Georgia,serif" font-size="21" fill="var(--ink)">Assessment</text>
+   <text x="24" y="124" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="12" fill="var(--brass)">Prepared for: your board</text>
+   <rect x="24" y="138" width="252" height="54" rx="6" fill="var(--greige)"/>
+   <text x="38" y="176" font-family="Newsreader,Georgia,serif" font-size="30" fill="var(--ink)">3.4</text>
+   <text x="92" y="162" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="14" fill="var(--brass)">Established</text>
+   <rect x="92" y="170" width="150" height="4" rx="2" fill="var(--stone)"/><rect x="92" y="180" width="110" height="4" rx="2" fill="var(--stone)"/>
+   <g id="bars"></g>
+   <rect x="24" y="352" width="252" height="1" fill="var(--line)"/>
+   <text x="24" y="372" font-family="Hanken Grotesk,sans-serif" font-size="8.5" fill="var(--mute)">Deepa Rao | deeparao.uk | Ctrl + Alt + Govern</text>
+  </svg>
+ </div>
+ <div>
+  <p class="kick">Your take-away</p>
+  <h2>Leave with a PDF <em>worth keeping.</em></h2>
+  <ul class="ticks">
+   <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span><b>Your scores and maturity level</b>, overall and for each of the eight themes.</span></li>
+   <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span><b>Model practice for every question</b>, with where to look for the evidence.</span></li>
+   <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span><b>Your own notes</b>, and your name or your organisation's on the cover.</span></li>
+   <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span><b>Or the blank questions only</b>, to run the exercise with your board or class.</span></li>
+  </ul>
+  <a class="btn" href="board-check.html">Start the assessment <span>&rarr;</span></a>
+ </div>
+</div></section>
+
+<!-- SHELF -->
+<section class="sec themes"><div class="wrap">
+ <p class="kick">On the shelf</p>
+ <h2>Everything in <em>the ToolKit.</em></h2>
+ <div class="shelf-grid">
+  <!-- To add a tool, copy one <a class="tool"> block and change the link and text. -->
+  <a class="tool feat" href="board-check.html"><svg class="mini" viewBox="0 0 200 150" aria-hidden="true" id="mini"></svg><span class="kind">Interactive assessment</span><h3>Board Effectiveness Assessment</h3><p>24 questions, eight themes, model practice and a PDF take-away.</p><span class="go">Start now &rarr;</span></a>
+  <a class="tool" href="https://trustairs.uk" target="_blank" rel="noopener"><span class="kind">Playbook explorer · trustairs.uk</span><h3>TRUST&trade; playbook</h3><p>Governing sustainability reporting so the data is traceable, owned and assurance-ready.</p><span class="go">Explore on trustairs.uk &nearr;</span></a>
+  <a class="tool" href="https://trustairs.uk" target="_blank" rel="noopener"><span class="kind">Playbook explorer · trustairs.uk</span><h3>AIRS&reg; playbook</h3><p>Governing the AI that now shapes corporate reporting, pillar by pillar.</p><span class="go">Explore on trustairs.uk &nearr;</span></a>
+  <a class="tool" href="index.html#resources"><span class="kind">White papers and videos</span><h3>Read the thinking</h3><p>The papers behind the frameworks, each with a short walkthrough video.</p><span class="go">Go to white papers &rarr;</span></a>
+  <a class="tool soon" href="index.html#contact"><span class="kind">Coming next</span><h3>Suggest a tool</h3><p>The ToolKit is growing. Tell me the governance question you'd like a tool for.</p><span class="go">Get in touch &rarr;</span></a>
+ </div>
+</div></section>
+
+<!-- BUILT BY -->
+<section class="sec"><div class="wrap">
+ <div class="by">
+  <img src="assets/img/deepa-author.jpg" alt="Deepa Rao" width="150" height="150">
+  <div>
+   <p class="kick" style="margin:0">Built by</p>
+   <h3 style="font-size:1.9rem;font-weight:300">Deepa Rao CA</h3>
+   <p>Chartered Accountant with more than 17 years across PwC, KPMG, ESG governance, risk and assurance. Creator of the TRUST&trade; and AIRS&reg; governance frameworks, and an independent audit committee member and board director.</p>
+   <div class="ctas"><a class="btn btn--ghost" href="index.html#about">More about Deepa</a><a class="btn btn--ghost" href="https://www.linkedin.com/newsletters/nothing-to-hide-7441589259091873793/" target="_blank" rel="noopener">Read Nothing to Hide</a></div>
+  </div>
+ </div>
+</div></section>
 </main>
 
 <footer><div class="wrap">
@@ -137,12 +294,71 @@ footer a{text-decoration-color:var(--brass);text-underline-offset:4px}
 
 <script>
 {
- document.getElementById("yr").textContent=new Date().getFullYear();
- const cur=document.querySelector(".secnav [aria-current]"),nav=cur.parentElement;nav.scrollLeft=cur.offsetLeft-nav.clientWidth/2+cur.clientWidth/2;
- document.getElementById("theme").addEventListener("click",()=>{
-  const r=document.documentElement,dark=r.getAttribute("data-theme")==="dark";
-  const next=dark?"light":"dark";r.setAttribute("data-theme",next);try{localStorage.setItem("dr3-theme-w",next)}catch(e){}
- });
+const $=id=>document.getElementById(id);
+$("yr").textContent=new Date().getFullYear();
+$("theme").addEventListener("click",()=>{const r=document.documentElement,next=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",next);try{localStorage.setItem("dr3-theme-w",next)}catch(e){}});
+const cur=document.querySelector(".secnav [aria-current]"),nav=cur.parentElement;nav.scrollLeft=cur.offsetLeft-nav.clientWidth/2+cur.clientWidth/2;
+
+/* hero radar */
+const TH=["Purpose","People","Dynamics","Information","Risk","AI","Sustainability","Evaluation"];
+const EX=[4.3,4,3.7,3.3,3,1.7,3,3.3];
+const pt=(i,v,R=175)=>{const a=-Math.PI/2+i*Math.PI/4;return[250+Math.cos(a)*R*v/5,250+Math.sin(a)*R*v/5]};
+let g="";
+for(let k=1;k<=5;k++)g+=`<polygon points="${TH.map((_,i)=>pt(i,k).join(",")).join(" ")}" fill="none" stroke="var(--stone)" stroke-width="1"/>`;
+TH.forEach((t,i)=>{const[x,y]=pt(i,5);g+=`<line x1="250" y1="250" x2="${x}" y2="${y}" stroke="var(--stone)" stroke-width="1"/>`;
+ let[lx,ly]=pt(i,5.55),anc=Math.abs(lx-250)<5?"middle":lx<250?"end":"start";
+ g+=`<text x="${lx}" y="${ly+5}" text-anchor="${anc}" font-family="Hanken Grotesk,sans-serif" font-size="15" fill="var(--mute)">${t}</text>`});
+g+=`<g class="poly"><polygon points="${EX.map((v,i)=>pt(i,v).join(",")).join(" ")}" fill="var(--brass)" fill-opacity=".22" stroke="var(--brass)" stroke-width="3" stroke-linejoin="round"/></g>`;
+EX.forEach((v,i)=>{const[x,y]=pt(i,v);g+=`<circle class="dot" cx="${x}" cy="${y}" r="5" fill="var(--brass)"/>`});
+$("hero-radar").innerHTML=g;
+
+/* taster */
+const TQ=[
+ {t:"Purpose and strategy",q:"Our board can state the organisation's purpose in a sentence, and uses it to test major decisions.",g:"Purpose is written down, short and specific. Papers for major decisions include a line on how the proposal serves it, and the minutes show at least one proposal declined or reshaped because it did not."},
+ {t:"AI and technology oversight",q:"We know where AI is used across the organisation, including in supplier tools and in reporting.",g:"Management keeps an AI inventory classified by risk, covering in-house models, AI inside supplier tools and staff use of generative AI. The board sees it at least once a year and asks what is missing from it."},
+ {t:"Sustainability and stakeholders",q:"The sustainability data we publish has the same controls, ownership and challenge as our financial data.",g:"Each metric has an owner, a documented method and internal controls. Independent assurance covers the key metrics and the scope widens over time. The audit committee reviews sustainability disclosures with the same rigour as the accounts."},
+ {t:"Roles, culture and dynamics",q:"Our chair draws out every director's view and manages dominant voices, so challenge happens in the room.",g:"The chair invites quieter directors by name, holds back their own view on contested items until others have spoken, and talks to directors one to one before difficult meetings."},
+ {t:"Evaluation and accountability",q:"We run a meaningful board evaluation every year and act on what it finds.",g:"An annual review covers the board, its committees, the chair and each director, with periodic external facilitation. Findings become a dated action plan, and progress is reported the following year."}];
+const LBL=["Absent","Emerging","Developing","Established","Embedded"];
+const VERD=["A common starting point. Here is what good looks like.","Talked about, not yet practised. This is the gap to close.","In place but inconsistent. Close, with a clear next step.","Solid. Can you evidence it to an outsider?","Embedded. Worth testing whether everyone on the board would agree."];
+let ti=0;
+$("t-scale").innerHTML=LBL.map((l,i)=>`<button type="button" aria-pressed="false" data-v="${i}"><span style="margin:0"><b>${i+1}</b></span><span>${l}</span></button>`).join("");
+function showQ(){const q=TQ[ti];$("t-theme").textContent=`Theme: ${q.t}`;$("t-q").textContent=q.q;$("t-good").textContent=q.g;$("t-out").hidden=true;$("t-hint").hidden=false;
+ for(const b of $("t-scale").children)b.setAttribute("aria-pressed","false")}
+$("t-scale").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ for(const x of $("t-scale").children)x.setAttribute("aria-pressed",x===b);
+ $("t-verdict").textContent=VERD[+b.dataset.v];$("t-out").hidden=false;$("t-hint").hidden=true});
+$("t-next").addEventListener("click",()=>{ti=(ti+1)%TQ.length;showQ()});
+showQ();
+
+/* themes */
+const ICON={
+ compass:'<circle cx="16" cy="16" r="12"/><path d="M20.5 11.5l-2.8 6.2-6.2 2.8 2.8-6.2z"/>',
+ people:'<circle cx="11" cy="11" r="4"/><circle cx="22" cy="12" r="3.2"/><path d="M3.5 26c.8-4.5 3.8-7 7.5-7s6.7 2.5 7.5 7M18.5 19.5c1-.4 2.2-.6 3.5-.6 3 0 5.4 2.1 6 6"/>',
+ talk:'<path d="M4 7h16v10H10l-5 4V7z"/><path d="M20 11h8v10l-4-3h-8v-1"/>',
+ doc:'<path d="M8 3h11l6 6v20H8z"/><path d="M19 3v6h6M12 15h9M12 19h9M12 23h6"/>',
+ shield:'<path d="M16 3l10 4v8c0 6-4.5 10.5-10 13-5.5-2.5-10-7-10-13V7l10-4z"/><path d="M16 10v8M16 22v.5"/>',
+ chip:'<rect x="8" y="8" width="16" height="16" rx="2"/><rect x="12.5" y="12.5" width="7" height="7"/><path d="M12 4v4M20 4v4M12 24v4M20 24v4M4 12h4M4 20h4M24 12h4M24 20h4"/>',
+ leaf:'<path d="M6 26C6 13 14 6 27 5c0 13-7 21-20 21z"/><path d="M6 26c5-6 10-10 16-14"/>',
+ mirror:'<circle cx="16" cy="13" r="9"/><path d="M16 22v7M11 29h10M12 13l3 3 5-6"/>'};
+const THEMES=[
+ ["compass","Purpose and strategy","Steering, not just reviewing."],
+ ["people","Composition and succession","Skills, independence and who comes next."],
+ ["talk","Roles, culture and dynamics","How challenge actually happens in the room."],
+ ["doc","Information and decisions","Papers that ask a clear question."],
+ ["shield","Risk, controls and assurance","Appetite that bites, and gaps in assurance."],
+ ["chip","AI and technology oversight","Seeing, owning and challenging AI.","Linked to AIRS®"],
+ ["leaf","Sustainability and stakeholders","Data you could defend, voices that count.","Linked to TRUST™"],
+ ["mirror","Evaluation and accountability","Holding the board to its own standard."]];
+$("themes").innerHTML=THEMES.map(t=>`<div class="th"><svg viewBox="0 0 32 32">${ICON[t[0]]}</svg><h3>${t[1]}</h3><p>${t[2]}</p>${t[3]?`<span class="fw">${t[3]}</span>`:""}</div>`).join("");
+
+/* mini radar on shelf card */
+{const mp=(i,v)=>{const a=-Math.PI/2+i*Math.PI/4;return[100+Math.cos(a)*60*v/5,75+Math.sin(a)*60*v/5]};let m="";
+ for(let k=2;k<=5;k+=1.5)m+=`<polygon points="${TH.map((_,i)=>mp(i,k).join(",")).join(" ")}" fill="none" stroke="rgba(255,255,255,.18)"/>`;
+ m+=`<polygon points="${EX.map((v,i)=>mp(i,v).join(",")).join(" ")}" fill="var(--dark-brass)" fill-opacity=".25" stroke="var(--dark-brass)" stroke-width="2" stroke-linejoin="round"/>`;
+ $("mini").innerHTML=m}
+/* paper bars */
+$("bars").innerHTML=EX.map((v,i)=>`<rect x="24" y="${210+i*16}" width="70" height="5" rx="2" fill="var(--stone)"/><rect x="104" y="${210+i*16}" width="150" height="5" rx="2.5" fill="var(--greige)"/><rect x="104" y="${210+i*16}" width="${150*v/5}" height="5" rx="2.5" fill="var(--brass)"/>`).join("");
 }
 </script>
 </body>
