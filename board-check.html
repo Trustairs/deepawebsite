@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Board Effectiveness Check</title>
-<meta name="description" content="A free, interactive board effectiveness checklist by Deepa Rao. 24 questions across 8 themes, with model practice and a PDF take-away.">
+<title>Board Effectiveness Assessment</title>
+<meta name="description" content="A free, interactive board effectiveness assessment by Deepa Rao. 24 questions across 8 themes, with model practice and a PDF take-away.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -118,7 +118,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <body>
 <header class="top"><div class="wrap">
  <a class="mark" href="index.html">Deepa Rao<sup>CA</sup></a>
- <a class="back" href="toolkit.html">&larr; All tools in the toolkit</a>
+ <a class="back" href="toolkit.html">&larr; All tools in the ToolKit</a>
 </div></header>
 
 <div class="strip"><div class="wrap"><strong>We don't retain any information.</strong> Your answers stay in your browser and are never sent to or stored by this website.</div></div>
@@ -126,13 +126,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <!-- INTRO -->
 <section class="view" id="v-intro"><div class="wrap">
  <h1>How effective is <em>the board?</em></h1>
- <p class="lede">A practical check across eight themes, from purpose and people to AI and sustainability oversight. Every question shows what good looks like, so you leave with model practice as well as a score.</p>
+ <p class="lede">A practical assessment across eight themes, from purpose and people to AI and sustainability oversight. Every question shows what good looks like, so you leave with model practice as well as a score.</p>
  <div class="lenses" id="lenses" role="group" aria-label="Choose how you are taking part"></div>
  <p class="note" id="lens-help">Choose the description that fits you best. The questions are reworded to suit, and you can switch at any time.</p>
 <div class="field"><label for="nm">Name for your PDF (optional): a person, board or organisation</label><input id="nm" class="nm" maxlength="80" autocomplete="off" placeholder="e.g. Riverside Academy Trust board"></div>
  <div class="meta"><span>24 questions</span><span>8 themes</span><span>About 10 minutes</span><span>PDF take-away</span></div>
  <div class="row">
-  <button class="btn primary" id="start" disabled>Start the check</button>
+  <button class="btn primary" id="start" disabled>Start the assessment</button>
   <button class="btn ghost" id="demo">Preview with sample answers</button>
   <button class="btn ghost" id="dl-q-intro">Download questions only (PDF)</button>
  </div>
@@ -157,7 +157,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </main>
 
 <footer><div class="wrap">
- <span>Board Effectiveness Check by Deepa Rao · <a href="index.html">deeparao.uk</a> · <a href="toolkit.html">Toolkit</a> · Ctrl + Alt + Govern</span>
+ <span>Board Effectiveness Assessment by Deepa Rao · <a href="index.html">deeparao.uk</a> · <a href="toolkit.html">ToolKit</a> · Ctrl + Alt + Govern</span>
  <span>A self-reflection tool, not a formal board evaluation.</span>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -221,7 +221,7 @@ const BANDS=[
  [4,"Established","Good practice is in place and mostly evidenced. The next gains come from sharper challenge, foresight and emerging areas such as AI oversight."],
  [9,"Leading","Governance is habitual and self-improving. Keep testing it: high scores can hide comfortable blind spots."]];
 const NEXT={
- board:["Take your two lowest themes to the chair and propose them as the focus of your next board evaluation.","Pick one model practice from each low theme that you could adopt within twelve months, and give it an owner.","Repeat the check in a year and compare."],
+ board:["Take your two lowest themes to the chair and propose them as the focus of your next board evaluation.","Pick one model practice from each low theme that you could adopt within twelve months, and give it an owner.","Repeat the assessment in a year and compare."],
  leader:["Turn your lowest themes into questions to ask before you accept a board role or present to a board.","Use the model practices to shape how you write your next board paper.","Ask a director you trust how they would score the same board."],
  student:["Test your answers against a second organisation in the same sector and compare.","Where you answered Not sure, note what the annual report leaves out. Disclosure gaps are findings.","Use the model practices as a benchmark in essays or case discussions."],
  curious:["Look at the governance section of the annual report and the chair's statement: that is where most of this shows up.","Where you answered Not sure, ask why the organisation doesn't say more.","Use your lowest themes as questions at an AGM, with an investor relations team or in a staff forum."]};
@@ -371,7 +371,7 @@ function header(doc,o,sub){
  const dw=doc.getTextWidth("DEEPA ");doc.setFont("times","italic");doc.setTextColor(...GOLD);doc.text("Rao",M+dw,o.y+4);
  doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(...MUTE);doc.text("deeparao.uk  |  Ctrl + Alt + Govern",PW-M,o.y+4,{align:"right"});
  o.y+=10;o.rule();o.y+=2;
- o.text("Board Effectiveness Check",{font:"times",size:26,gap:1});
+ o.text("Board Effectiveness Assessment",{font:"times",size:26,gap:1});
  if(S.name)o.text("Prepared for: "+S.name,{font:"times",style:"italic",size:14,color:GOLD,gap:1});
  o.text(sub,{size:10.5,color:MUTE,gap:4});
 }
@@ -382,7 +382,7 @@ function footer(doc){
   doc.text("Deepa Rao  |  deeparao.uk  |  Ctrl + Alt + Govern",M,PH-9);doc.text(`Page ${i} of ${n}`,PW-M,PH-9,{align:"right"})}}
 function closing(o){
  o.y+=4;o.rule();
- o.text("About this check",{style:"bold",size:9.5,gap:0.5});
+ o.text("About this assessment",{style:"bold",size:9.5,gap:0.5});
  o.text("Designed by Deepa Rao, Chartered Accountant, as a self-reflection tool. It is not a formal board evaluation and does not replace independent advice. Your answers were processed only in your browser and were not stored or retained by the website owner. More at deeparao.uk.",{size:9,color:MUTE});
  o.text(`(c) ${new Date().getFullYear()} Deepa Rao. You may share this document unaltered, with credit.`,{size:8.5,color:MUTE});
 }
@@ -403,7 +403,7 @@ function pdfQuestions(){
    let x=M+5;doc.setDrawColor(...MUTE);doc.setLineWidth(0.25);doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(...MUTE);
    ["1","2","3","4","5","?"].forEach(lab=>{doc.rect(x,o.y,4.2,4.2);doc.text(lab,x+5.6,o.y+3.3);x+=14});
    doc.text("Notes",x+4,o.y+3.3);doc.setDrawColor(...LINE);doc.line(x+15,o.y+4,PW-M,o.y+4);o.y+=10})});
- closing(o);footer(doc);deliver(doc,`Board-Effectiveness-Check-Questions${slug()}.pdf`);
+ closing(o);footer(doc);deliver(doc,`Board-Effectiveness-Assessment-Questions${slug()}.pdf`);
 }
 function pdfAssessment(){
  const doc=newDoc();if(!doc)return;const o=writer(doc);const r=calc();const v=L().v;
